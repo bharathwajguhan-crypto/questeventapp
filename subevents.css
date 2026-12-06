@@ -1,0 +1,1401 @@
+
+/* ==========================================
+   QUEST 2026 - SUB EVENT PAGE
+   Premium Mobile UI
+========================================== */
+
+:root {
+    --bg: #08090c;
+    --white: #ffffff;
+    --muted: #aeb3c2;
+    --teal: #32d5c9;
+    --purple: #a895ff;
+    --border: rgba(255,255,255,.14);
+    --glass: rgba(255,255,255,.055);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+
+    background: var(--bg);
+    color: white;
+
+    font-family: "DM Sans", sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BACKGROUND */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 10% 5%,
+            #30214a, transparent 33%),
+        radial-gradient(circle at 95% 85%,
+            #07363a, transparent 34%),
+        #08090c;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: .6;
+
+    animation: floatGlow 9s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    width: 150px;
+    height: 150px;
+    top: 15%;
+    left: -95px;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #c078ff,
+        #164ca0 45%,
+        #090b18
+    );
+}
+
+.glow-two {
+    width: 175px;
+    height: 175px;
+    bottom: 10%;
+    right: -105px;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #27e7d3,
+        #087caa 45%,
+        #080c18
+    );
+
+    animation-delay: -4s;
+}
+
+@keyframes floatGlow {
+    to {
+        transform: translateY(-30px) scale(1.13);
+    }
+}
+
+/* MAIN CONTAINER */
+
+.subevents-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: auto;
+    padding: 20px 17px 110px;
+}
+
+/* HEADER */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: linear-gradient(135deg,#957aff,#45d9df);
+
+    color: #101426;
+    font: 800 23px "Manrope",sans-serif;
+}
+
+.brand-logo span {
+    color: white;
+}
+
+.brand-info h2 {
+    font: 800 15px "Manrope",sans-serif;
+    letter-spacing: .7px;
+}
+
+.brand-info h2 span {
+    color: var(--purple);
+}
+
+.brand-info p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 6px;
+    letter-spacing: 1.5px;
+}
+
+.header-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #8ce4d9;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #36e3b2;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #36e3b2;
+
+    animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4;
+    }
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 23px 0 20px;
+    padding: 9px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--glass);
+    color: #d6d8e1;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.back-button span {
+    font-size: 17px;
+}
+
+.back-button:active {
+    transform: translateX(-4px);
+    border-color: var(--teal);
+}
+
+/* EVENT BANNER */
+
+.event-banner {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 19px 15px;
+
+    border: 1px solid rgba(165,143,255,.25);
+    border-radius: 17px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(125,102,255,.15),
+        rgba(255,255,255,.045),
+        rgba(26,194,192,.09)
+    );
+
+    backdrop-filter: blur(18px);
+
+    animation: slideUp .7s ease both;
+}
+
+.event-banner::after {
+    content: "";
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -60px;
+    top: -70px;
+
+    border-radius: 50%;
+    background: #9b83ff;
+
+    filter: blur(60px);
+    opacity: .2;
+}
+
+.banner-icon {
+    width: 57px;
+    height: 57px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.09);
+
+    font-size: 27px;
+}
+
+.banner-content {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.section-label {
+    color: #5cdbd0;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.banner-content h1 {
+    margin-top: 6px;
+
+    font: 800 18px "Manrope",sans-serif;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.banner-content p {
+    margin-top: 6px;
+
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* SELECTED LEVEL */
+
+.selected-level {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 15px;
+    padding: 13px;
+
+    border: 1px solid rgba(50,213,201,.22);
+    border-radius: 13px;
+
+    background: rgba(50,213,201,.07);
+
+    animation: slideUp .7s .1s ease both;
+}
+
+.selected-level-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.level-symbol {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: linear-gradient(135deg,#806dff,#36cfc9);
+
+    color: #101426;
+    font: 800 21px "Manrope",sans-serif;
+}
+
+.selected-level-left span {
+    color: var(--muted);
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.selected-level-left h3 {
+    margin-top: 4px;
+    font: 800 13px "Manrope",sans-serif;
+}
+
+.level-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #6de4c0;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+
+    background: #50e2b3;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #50e2b3;
+}
+
+/* SUB-EVENT SECTION */
+
+.subevent-section {
+    margin-top: 31px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin-top: 7px;
+
+    font: 800 21px "Manrope",sans-serif;
+}
+
+.section-heading p {
+    margin-top: 6px;
+
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.event-count {
+    padding: 8px 11px;
+
+    border: 1px solid #9b84ff35;
+    border-radius: 10px;
+
+    background: #9b84ff12;
+    text-align: center;
+}
+
+.event-count strong {
+    display: block;
+    color: #c2b2ff;
+    font: 800 19px "Manrope",sans-serif;
+}
+
+.event-count small {
+    display: block;
+    margin-top: 2px;
+
+    color: var(--muted);
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+/* SUB-EVENT GRID */
+
+.subevent-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+/* SUB-EVENT CARD */
+
+.subevent-card {
+    --card-color: #a895ff;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 100px;
+    padding: 14px;
+
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,.085),
+        rgba(255,255,255,.025)
+    );
+
+    backdrop-filter: blur(15px);
+
+    cursor: pointer;
+
+    animation: cardEnter .6s ease both;
+
+    transition: transform .3s, border-color .3s,
+                background .3s, box-shadow .3s;
+}
+
+.subevent-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    top: -65px;
+    right: -50px;
+
+    border-radius: 50%;
+
+    background: var(--card-color);
+    opacity: .13;
+
+    filter: blur(28px);
+}
+
+.subevent-card:active {
+    transform: scale(.97);
+    border-color: var(--card-color);
+    box-shadow: 0 0 20px rgba(255,255,255,.05);
+}
+
+.subevent-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: color-mix(
+        in srgb,
+        var(--card-color) 15%,
+        transparent
+    );
+
+    font-size: 22px;
+}
+
+.subevent-details {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.subevent-details h3 {
+    font: 700 12px "Manrope",sans-serif;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.subevent-details p {
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.subevent-badge {
+    display: inline-block;
+
+    margin-top: 7px;
+    padding: 4px 7px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.07);
+    color: var(--card-color);
+
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .6px;
+}
+
+.subevent-arrow {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    color: var(--card-color);
+    font-size: 13px;
+
+    transition: .3s;
+}
+
+.subevent-card:active .subevent-arrow {
+    transform: translateX(4px);
+    background: var(--card-color);
+    color: #08090c;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    display: none;
+    padding: 35px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: var(--glass);
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 32px;
+}
+
+.empty-state h3 {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.empty-state p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.empty-state button {
+    margin-top: 16px;
+    padding: 10px 18px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg,#957aff,#45d9df);
+    color: #101426;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* INFORMATION CARD */
+
+.information-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    margin-top: 23px;
+    padding: 13px;
+
+    border: 1px solid #4bcae128;
+    border-radius: 12px;
+
+    background: rgba(37,166,191,.07);
+}
+
+.info-icon {
+    color: #6ddce7;
+    font-size: 17px;
+}
+
+.information-card p {
+    color: #b9c6d1;
+    font-size: 8px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.page-footer {
+    margin-top: 34px;
+    padding: 20px 0;
+
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.page-footer h3 {
+    font: 800 16px "Manrope",sans-serif;
+    letter-spacing: 1px;
+}
+
+.page-footer h3 span {
+    color: var(--purple);
+}
+
+.page-footer p {
+    margin-top: 6px;
+
+    color: var(--muted);
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.page-footer small {
+    display: block;
+    margin-top: 13px;
+
+    color: #747b8d;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+    z-index: 10;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    min-height: 67px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 8px 10px max(8px,env(safe-area-inset-bottom));
+
+    background: rgba(13,15,23,.94);
+    border-top: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+}
+
+.nav-item {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    color: #858b9b;
+    transition: .3s;
+}
+
+.nav-item span {
+    font-size: 19px;
+}
+
+.nav-item small {
+    font-size: 8px;
+}
+
+.nav-item.active {
+    color: #64ded5;
+}
+
+/* ANIMATIONS */
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px) {
+
+    .subevents-container {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .banner-content h1 {
+        font-size: 16px;
+    }
+
+    .subevent-card {
+        gap: 10px;
+        padding: 11px;
+    }
+
+}
+
+/* TABLET */
+
+@media(min-width:600px) {
+
+    .subevents-container {
+        padding: 35px 28px 110px;
+    }
+
+    .subevent-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottom-navigation {
+        max-width: 500px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 12px;
+
+        border: 1px solid var(--border);
+        border-radius: 18px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+   QUEST 2026 - ADVANCED SUB-EVENT CARD THEME
+   Colourful glass cards + premium animations
+========================================== */
+
+/* COLOURFUL BACKGROUND */
+.background-effects {
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(154,128,232,.22),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 92% 82%,
+            rgba(121,201,158,.17),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(243,154,82,.09),
+            transparent 55%
+        ),
+        #111019;
+    background-size: 160% 160%;
+    animation: questBackground 18s ease-in-out infinite alternate;
+}
+
+@keyframes questBackground {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 100%; }
+}
+
+/* HEADER BRAND */
+.brand-logo {
+    background: linear-gradient(
+        135deg,
+        #F39A52,
+        #9A80E8,
+        #79C99E
+    );
+    background-size: 200% 200%;
+    animation: logoGradient 5s ease infinite;
+    box-shadow: 0 0 22px rgba(154,128,232,.3);
+}
+
+@keyframes logoGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.brand-info h2 span,
+.page-footer h3 span {
+    color: #D9AD86;
+}
+
+.section-label {
+    color: #F3B477;
+}
+
+/* EVENT BANNER */
+.event-banner {
+    border-color: rgba(217,173,134,.35);
+    background: linear-gradient(
+        120deg,
+        rgba(243,154,82,.15),
+        rgba(154,128,232,.13),
+        rgba(121,201,158,.12)
+    );
+    background-size: 200% 200%;
+    animation:
+        slideUp .7s ease both,
+        bannerGradient 9s ease-in-out infinite;
+}
+
+@keyframes bannerGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.banner-icon {
+    border-color: rgba(243,154,82,.35);
+    background: linear-gradient(
+        135deg,
+        rgba(243,154,82,.2),
+        rgba(154,128,232,.2)
+    );
+    box-shadow: 0 0 22px rgba(243,154,82,.13);
+    animation: bannerIconFloat 4s ease-in-out infinite;
+}
+
+@keyframes bannerIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+/* SELECTED LEVEL */
+.selected-level {
+    border-color: rgba(121,201,158,.35);
+    background: linear-gradient(
+        110deg,
+        rgba(121,201,158,.13),
+        rgba(154,128,232,.09)
+    );
+}
+
+.level-symbol {
+    background: linear-gradient(
+        135deg,
+        #79C99E,
+        #D9AD86,
+        #9A80E8
+    );
+    box-shadow: 0 5px 20px rgba(121,201,158,.2);
+}
+
+/* SECTION COUNT */
+.event-count {
+    border-color: rgba(243,154,82,.35);
+    background: rgba(243,154,82,.10);
+}
+
+.event-count strong {
+    color: #F3B477;
+}
+
+/* ==========================================
+   SUB-EVENT CARDS
+========================================== */
+
+.subevent-grid {
+    perspective: 1000px;
+}
+
+.subevent-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 112px;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--card-color) 40%,
+        rgba(255,255,255,.18)
+    );
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+            var(--card-tint),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-color) 17%, #191824),
+            rgba(255,255,255,.035) 75%
+        );
+
+    box-shadow:
+        0 9px 25px rgba(0,0,0,.18),
+        inset 0 1px 0 rgba(255,255,255,.10);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    cursor: pointer;
+
+    animation: subEventReveal .75s cubic-bezier(.2,.8,.2,1) both;
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        border-color .4s ease,
+        box-shadow .4s ease,
+        background .4s ease;
+}
+
+/* SOFT COLOUR GLOW */
+.subevent-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 130px;
+    height: 130px;
+
+    top: -75px;
+    right: -55px;
+
+    border-radius: 50%;
+
+    background: var(--card-color);
+    opacity: .27;
+    filter: blur(35px);
+
+    transition: transform .6s ease, opacity .6s ease;
+}
+
+/* MOVING SHIMMER */
+.subevent-card::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    top: -100%;
+    left: -65%;
+
+    width: 45%;
+    height: 300%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.13),
+        transparent
+    );
+
+    transform: rotate(25deg);
+    pointer-events: none;
+
+    animation: cardShimmer 6s ease-in-out infinite;
+}
+
+@keyframes cardShimmer {
+    0%, 65% {
+        left: -75%;
+    }
+
+    100% {
+        left: 145%;
+    }
+}
+
+@keyframes subEventReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* CARD TOP ROW */
+.subevent-card-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.subevent-number {
+    color: #E6DCEB;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.subevent-status {
+    padding: 5px 8px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--card-color) 45%,
+        transparent
+    );
+
+    border-radius: 20px;
+
+    background: var(--card-tint);
+    color: var(--card-color);
+
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+/* CARD CONTENT */
+.subevent-card-main {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.subevent-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--card-color) 45%,
+        transparent
+    );
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        var(--card-tint),
+        rgba(255,255,255,.06)
+    );
+
+    font-size: 24px;
+
+    box-shadow:
+        0 5px 18px color-mix(
+            in srgb,
+            var(--card-color) 17%,
+            transparent
+        );
+
+    animation: iconBreathe 4s ease-in-out infinite;
+    transition: transform .45s ease;
+}
+
+@keyframes iconBreathe {
+    0%, 100% {
+        box-shadow: 0 5px 18px color-mix(
+            in srgb,
+            var(--card-color) 14%,
+            transparent
+        );
+    }
+
+    50% {
+        box-shadow: 0 5px 25px color-mix(
+            in srgb,
+            var(--card-color) 35%,
+            transparent
+        );
+    }
+}
+
+.subevent-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.subevent-content h3 {
+    color: #fff;
+    font: 800 12px "Manrope", sans-serif;
+    line-height: 1.55;
+    letter-spacing: .25px;
+    overflow-wrap: anywhere;
+    transition: color .3s ease;
+}
+
+.subevent-select-label {
+    display: inline-block;
+    margin-top: 6px;
+
+    color: var(--card-color);
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ARROW */
+.subevent-arrow {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--card-color) 45%,
+        transparent
+    );
+
+    border-radius: 50%;
+
+    background: var(--card-tint);
+    color: var(--card-color);
+
+    font-size: 17px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease;
+}
+
+/* BOTTOM ACCENT LINE */
+.subevent-card-line {
+    position: absolute;
+    z-index: 2;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--card-color),
+        transparent
+    );
+
+    transform: scaleX(.25);
+    transform-origin: center;
+
+    opacity: .7;
+    transition: transform .4s ease, opacity .4s ease;
+}
+
+/* DESKTOP HOVER EFFECTS ONLY */
+@media (hover: hover) and (pointer: fine) {
+    .subevent-card:hover {
+        transform: translateY(-7px) scale(1.015);
+
+        border-color: var(--card-color);
+
+        box-shadow:
+            0 16px 35px rgba(0,0,0,.28),
+            0 0 24px color-mix(
+                in srgb,
+                var(--card-color) 25%,
+                transparent
+            );
+    }
+
+    .subevent-card:hover::before {
+        opacity: .55;
+        transform: scale(1.5);
+    }
+
+    .subevent-card:hover .subevent-icon {
+        transform: rotate(-8deg) scale(1.1);
+    }
+
+    .subevent-card:hover .subevent-arrow {
+        transform: translateX(4px) rotate(-35deg);
+        background: var(--card-color);
+        color: #17131c;
+    }
+
+    .subevent-card:hover .subevent-card-line {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* MOBILE TAP FEEDBACK */
+.subevent-card:active {
+    transform: scale(.975);
+    border-color: var(--card-color);
+}
+
+.subevent-card:active .subevent-arrow {
+    transform: scale(1.12);
+}
+
+.subevent-card:focus-visible {
+    outline: 2px solid var(--card-color);
+    outline-offset: 4px;
+}
+
+/* CLICK RIPPLE */
+.card-ripple {
+    position: absolute;
+    z-index: 5;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: var(--card-color);
+
+    pointer-events: none;
+    opacity: .45;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    animation: rippleExpand .65s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(22);
+    }
+}
+
+/* INFORMATION CARD */
+.information-card {
+    border-color: rgba(217,173,134,.28);
+    background: linear-gradient(
+        120deg,
+        rgba(217,173,134,.10),
+        rgba(154,128,232,.08)
+    );
+}
+
+.info-icon {
+    color: #D9AD86;
+}
+
+/* NAVIGATION */
+.nav-item.active {
+    color: #F3B477;
+}
+
+.nav-item.active span {
+    text-shadow: 0 0 14px rgba(243,154,82,.65);
+}
+
+/* BUTTON EFFECT */
+.back-button {
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.back-button.back-hover {
+    border-color: #D9AD86;
+    background: rgba(217,173,134,.12);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .background-effects,
+    .brand-logo,
+    .banner-icon,
+    .subevent-card,
+    .subevent-card::after,
+    .subevent-icon {
+        animation: none !important;
+    }
+
+    .subevent-card,
+    .subevent-icon,
+    .subevent-arrow {
+        transition: none !important;
+    }
+}

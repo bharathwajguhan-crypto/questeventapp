@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1020">
+
+    <title>QUEST 2027 | Judge Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <main class="login-container">
+
+        <a href="index.html" class="back-home">
+            <span>←</span> Back to Home
+        </a>
+
+        <section class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-box">Q<span>.</span></div>
+
+                <div class="logo-text">
+                    <h2>QUEST <span>2027</span></h2>
+                    <p>INTERSCHOOL COMPETITION</p>
+                </div>
+
+            </div>
+
+            <!-- WELCOME -->
+
+            <div class="welcome-section">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>Welcome <span>Back!</span></h1>
+
+                <p>
+                    Sign in to access the QUEST 2027
+                    judging portal.
+                </p>
+
+            </div>
+
+            <!-- ROLE SELECTION -->
+
+            <div class="role-section">
+
+                <label>Select your role</label>
+
+                <div class="role-options">
+
+                    <button type="button"
+                        class="role-option active"
+                        data-role="judge">
+
+                        <span class="role-icon">⚖</span>
+
+                        <span>
+                            <strong>Judge</strong>
+                            <small>Evaluate events</small>
+                        </span>
+
+                        <span class="role-check">✓</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="role-option"
+                        data-role="admin">
+
+                        <span class="role-icon">♛</span>
+
+                        <span>
+                            <strong>Admin</strong>
+                            <small>Manage competition</small>
+                        </span>
+
+                        <span class="role-check">✓</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <div class="password-heading">
+                        <label for="password">Password</label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- REMEMBER ME -->
+
+                <div class="remember-row">
+
+                    <label class="remember-label">
+
+                        <input type="checkbox" id="rememberMe">
+
+                        <span class="custom-checkbox"></span>
+
+                        Remember me
+
+                    </label>
+
+                    <span class="secure-label">
+                        <span>●</span> Secure Login
+                    </span>
+
+                </div>
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="login-button">
+
+                    <span>Sign In to QUEST</span>
+
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+                <p id="loginMessage" class="login-message"
+                    aria-live="polite"></p>
+
+            </form>
+
+            <!-- FOOTER -->
+
+            <div class="login-footer">
+
+                <div class="footer-line"></div>
+
+                <p>
+                    By continuing, you agree to the
+                    <a href="#">Terms of Use</a>
+                    and
+                    <a href="#">Privacy Policy</a>.
+                </p>
+
+                <div class="copyright">
+                    © 2027 QUEST. ALL RIGHTS RESERVED.
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-tagline">
+            <span>✦</span> COMPETE • PERFORM • EXCEL
+        </div>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

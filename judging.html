@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090c">
+
+    <title>QUEST 2027 | Judging Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="judging.css">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+
+    <main class="judging-container">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <a href="dashboard.html" class="brand">
+
+                <div class="brand-logo">Q<span>.</span></div>
+
+                <div class="brand-info">
+                    <h2>QUEST <span>2027</span></h2>
+                    <p>INTERSCHOOL COMPETITION</p>
+                </div>
+
+            </a>
+
+            <div class="judge-badge">
+                <span class="live-dot"></span>
+                JUDGE PORTAL
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <span class="section-label">
+                OFFICIAL JUDGING SYSTEM
+            </span>
+
+            <h1>Judging <span>&</span><br>Mark Entry</h1>
+
+            <p>
+                Evaluate participants and submit competition scores.
+            </p>
+
+        </section>
+
+
+        <!-- SELECTED COMPETITION -->
+
+        <section class="competition-card">
+
+            <div class="competition-top">
+
+                <div>
+                    <span class="section-label">SELECTED COMPETITION</span>
+
+                    <h2 id="competitionName">
+                        Competition Name
+                    </h2>
+                </div>
+
+                <div class="competition-icon" id="competitionIcon">
+                    🏆
+                </div>
+
+            </div>
+
+            <div class="competition-meta">
+
+                <div>
+                    <small>EVENT</small>
+                    <strong id="eventName">Event</strong>
+                </div>
+
+                <div>
+                    <small>LEVEL</small>
+                    <strong id="levelName">Level</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- JUDGE INFORMATION -->
+
+        <section class="form-section">
+
+            <div class="section-title">
+                <span class="title-icon">♙</span>
+
+                <div>
+                    <h2>Judge Information</h2>
+                    <p>Authorized judge details</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+
+                <label for="judgeName">Judge Name</label>
+
+                <input
+                    type="text"
+                    id="judgeName"
+                    placeholder="Enter judge name"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="judgeId">Judge ID</label>
+
+                <input
+                    type="text"
+                    id="judgeId"
+                    placeholder="Enter judge ID"
+                    required
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- SCHOOL INFORMATION -->
+
+        <section class="form-section">
+
+            <div class="section-title">
+
+                <span class="title-icon">🏫</span>
+
+                <div>
+                    <h2>School Information</h2>
+                    <p>Select the participating school</p>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="schoolName">Participating School</label>
+
+                <select id="schoolName" required>
+
+                    <option value="">Select School</option>
+
+                    <option value="School 1">School 1</option>
+                    <option value="School 2">School 2</option>
+                    <option value="School 3">School 3</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="participantName">
+                    Participant / Team Name
+                </label>
+
+                <input
+                    type="text"
+                    id="participantName"
+                    placeholder="Enter participant or team name"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="participantId">
+                    Participant ID (Optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="participantId"
+                    placeholder="Enter participant ID"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- SCORING SECTION -->
+
+        <section class="form-section scoring-section">
+
+            <div class="section-title">
+
+                <span class="title-icon">✦</span>
+
+                <div>
+                    <h2>Scoring Panel</h2>
+                    <p>Choose your marking method</p>
+                </div>
+
+            </div>
+
+
+            <!-- SCORING METHOD -->
+
+            <div class="scoring-toggle">
+
+                <button
+                    type="button"
+                    class="method-button active"
+                    data-method="criteria"
+                >
+                    Criteria Based
+                </button>
+
+                <button
+                    type="button"
+                    class="method-button"
+                    data-method="manual"
+                >
+                    Manual Marks
+                </button>
+
+            </div>
+
+
+            <!-- CRITERIA SCORING -->
+
+            <div id="criteriaPanel">
+
+                <div class="criteria-heading">
+
+                    <h3>Evaluation Criteria</h3>
+
+                    <span>Enter marks for each criterion</span>
+
+                </div>
+
+                <div id="criteriaList"></div>
+
+                <div class="total-card">
+
+                    <div>
+                        <span>TOTAL SCORE</span>
+                        <p>Automatically calculated</p>
+                    </div>
+
+                    <div class="total-value">
+                        <strong id="criteriaTotal">0</strong>
+                        <small>/ 100</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MANUAL SCORING -->
+
+            <div id="manualPanel" hidden>
+
+                <div class="input-group">
+
+                    <label for="manualMarks">
+                        Enter Total Marks
+                    </label>
+
+                    <input
+                        type="number"
+                        id="manualMarks"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        placeholder="Enter marks out of 100"
+                    >
+
+                </div>
+
+                <div class="manual-info">
+                    Maximum permitted marks: 100
+                </div>
+
+            </div>
+
+
+            <!-- REMARKS -->
+
+            <div class="input-group remarks-group">
+
+                <label for="remarks">
+                    Judge Remarks (Optional)
+                </label>
+
+                <textarea
+                    id="remarks"
+                    rows="4"
+                    placeholder="Enter your comments about the performance..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCORE PREVIEW -->
+
+        <section class="score-preview">
+
+            <div>
+                <span>FINAL SCORE</span>
+                <h2 id="finalScore">0 / 100</h2>
+            </div>
+
+            <div class="score-icon">🏆</div>
+
+        </section>
+
+
+        <!-- SUBMIT -->
+
+        <button type="button" class="submit-button" id="submitMarks">
+
+            <span>Submit Marks</span>
+
+            <span>→</span>
+
+        </button>
+
+        <button type="button" class="cancel-button" id="backButton">
+            ← Back to Sub-Events
+        </button>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <h3>QUEST <span>2027</span></h3>
+
+            <p>COMPETE • PERFORM • EXCEL</p>
+
+            <small>AUTHORIZED JUDGING PORTAL</small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-navigation">
+
+        <a href="dashboard.html" class="nav-item">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="dashboard.html" class="nav-item active">
+            <span>▦</span>
+            <small>Events</small>
+        </a>
+
+        <a href="results.html" class="nav-item">
+            <span>▤</span>
+            <small>Results</small>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span>♙</span>
+            <small>Profile</small>
+        </a>
+
+    </nav>
+
+
+    <script src="judging.js"></script>
+
+</body>
+</html>

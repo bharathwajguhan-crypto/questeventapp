@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090c">
+
+    <title>QUEST 2027 | Sub-Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="subevents.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+
+    <main class="subevents-container">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <a href="dashboard.html" class="brand">
+
+                <div class="brand-logo">Q<span>.</span></div>
+
+                <div class="brand-info">
+                    <h2>QUEST <span>2027</span></h2>
+                    <p>INTERSCHOOL COMPETITION</p>
+                </div>
+
+            </a>
+
+            <div class="header-label">
+                <span class="live-dot"></span>
+                JUDGING PORTAL
+            </div>
+
+        </header>
+
+
+        <!-- BACK BUTTON -->
+
+        <button class="back-button" id="backButton">
+            <span>←</span>
+            Back to Levels
+        </button>
+
+
+        <!-- SELECTED EVENT -->
+
+        <section class="event-banner">
+
+            <div class="banner-icon" id="eventIcon">🎯</div>
+
+            <div class="banner-content">
+
+                <span class="section-label">
+                    SELECTED EVENT
+                </span>
+
+                <h1 id="eventName">Event Name</h1>
+
+                <p id="eventNumber">EVENT 01</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SELECTED LEVEL -->
+
+        <section class="selected-level">
+
+            <div class="selected-level-left">
+
+                <div class="level-symbol" id="levelSymbol">A</div>
+
+                <div>
+                    <span>SELECTED CATEGORY</span>
+                    <h3 id="levelName">LEVEL A</h3>
+                </div>
+
+            </div>
+
+            <div class="level-status">
+                <span class="status-dot"></span>
+                ACTIVE
+            </div>
+
+        </section>
+
+
+        <!-- SUB-EVENT HEADING -->
+
+        <section class="subevent-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        COMPETITION CATEGORIES
+                    </span>
+
+                    <h2>Available Sub-Events</h2>
+
+                    <p>
+                        Select a competition to proceed with judging.
+                    </p>
+                </div>
+
+                <div class="event-count">
+                    <strong id="eventCount">00</strong>
+                    <small>EVENTS</small>
+                </div>
+
+            </div>
+
+
+            <!-- SUB-EVENT CARDS -->
+
+            <div class="subevent-grid" id="subeventGrid"></div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">⚠</div>
+
+                <h3>No Sub-Events Found</h3>
+
+                <p>
+                    There are no competitions available
+                    for this category.
+                </p>
+
+                <button onclick="history.back()">
+                    Go Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSTRUCTION -->
+
+        <div class="information-card">
+
+            <span class="info-icon">ⓘ</span>
+
+            <p>
+                Select the correct competition. The next
+                page will allow the judge to select a
+                participating school and enter competition marks.
+            </p>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <h3>QUEST <span>2027</span></h3>
+
+            <p>COMPETE • PERFORM • EXCEL</p>
+
+            <small>© 2027 QUEST. ALL RIGHTS RESERVED.</small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-navigation">
+
+        <a href="dashboard.html" class="nav-item">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="dashboard.html" class="nav-item active">
+            <span>▦</span>
+            <small>Events</small>
+        </a>
+
+        <a href="results.html" class="nav-item">
+            <span>▤</span>
+            <small>Results</small>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span>♙</span>
+            <small>Profile</small>
+        </a>
+
+    </nav>
+
+
+    <script src="subevents.js"></script>
+
+</body>
+</html>
