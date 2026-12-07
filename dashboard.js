@@ -452,3 +452,116 @@ if (eventsNav) {
 // =========================================
 
 displayEvents(events);
+
+
+
+// =========================================
+// 11. FLOATING PETAL ANIMATION
+// =========================================
+
+function initializeFloatingPetals() {
+
+    // Avoid duplicate containers
+    if (document.querySelector(".petal-container")) return;
+
+    // Respect reduced-motion preference
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    const container = document.createElement("div");
+
+    container.className = "petal-container";
+    container.setAttribute("aria-hidden", "true");
+
+    document.body.prepend(container);
+
+    // Pastel petal palette
+    const petalColors = [
+        "#ffb7ce",
+        "#e5b8ff",
+        "#ffd3ad",
+        "#ffffff",
+        "#b8e8ff",
+        "#f7c6e7",
+        "#d5c5ff"
+    ];
+
+    // Fewer petals on mobile for better performance
+    const isMobile = window.matchMedia(
+        "(max-width: 599px)"
+    ).matches;
+
+    const petalCount = isMobile ? 14 : 24;
+
+    for (let i = 0; i < petalCount; i++) {
+
+        const petal = document.createElement("span");
+
+        petal.className = "floating-petal";
+
+        const size = Math.random() * 9 + 7;
+        const duration = Math.random() * 9 + 10;
+        const delay = Math.random() * -20;
+        const sway = Math.random() * 100 + 35;
+        const left = Math.random() * 100;
+
+        const color = petalColors[
+            Math.floor(Math.random() * petalColors.length)
+        ];
+
+        const opacity = Math.random() * 0.35 + 0.35;
+        const rotation = Math.random() * 360;
+
+        petal.style.setProperty(
+            "--petal-size",
+            `${size}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-duration",
+            `${duration}s`
+        );
+
+        petal.style.setProperty(
+            "--petal-delay",
+            `${delay}s`
+        );
+
+        petal.style.setProperty(
+            "--petal-sway",
+            `${sway}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-left",
+            `${left}%`
+        );
+
+        petal.style.setProperty(
+            "--petal-color",
+            color
+        );
+
+        petal.style.setProperty(
+            "--petal-opacity",
+            opacity
+        );
+
+        petal.style.setProperty(
+            "--petal-rotation",
+            `${rotation}deg`
+        );
+
+        container.appendChild(petal);
+    }
+}
+
+
+// =========================================
+// 12. INITIALIZE DASHBOARD
+// =========================================
+
+initializeFloatingPetals();
+
+displayEvents(events);

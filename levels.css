@@ -1464,3 +1464,526 @@ a {
     }
 
 }
+
+
+
+
+/* ==========================================
+   QUEST 2026 - LIGHT FLORAL THEME
+   Lavender • Pink • Pearl White • Soft Gold
+   Preserves existing event and level card effects
+========================================== */
+
+/* Main page background */
+body {
+    background: #fbf7ff;
+    color: #302544;
+}
+
+/* Soft floral colour atmosphere */
+.background-effects {
+    background:
+        radial-gradient(
+            ellipse at 5% 8%,
+            rgba(255, 190, 224, .58),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 95% 12%,
+            rgba(190, 164, 255, .48),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 5% 88%,
+            rgba(178, 171, 255, .38),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 95% 92%,
+            rgba(255, 194, 224, .48),
+            transparent 36%
+        ),
+        linear-gradient(135deg, #fffaff, #f5efff 48%, #fff5fa);
+}
+
+/* Soft blurred background glows */
+.glow {
+    filter: blur(28px);
+    opacity: .32;
+}
+
+.glow-one {
+    background: radial-gradient(
+        circle,
+        #f5a9d5,
+        #c6a5ff 55%,
+        transparent 75%
+    );
+    box-shadow: 0 0 70px rgba(210, 145, 255, .25);
+}
+
+.glow-two {
+    background: radial-gradient(
+        circle,
+        #ffc4df,
+        #b8a4ff 55%,
+        transparent 75%
+    );
+    box-shadow: 0 0 70px rgba(255, 153, 208, .22);
+}
+
+/* Floating petals created by levels.js */
+.floating-petal {
+    position: absolute;
+    z-index: 0;
+    top: -50px;
+    left: var(--petal-left);
+
+    width: var(--petal-size);
+    height: calc(var(--petal-size) * 1.55);
+
+    border-radius: 80% 10% 80% 10%;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .95),
+        var(--petal-color),
+        rgba(190, 143, 255, .65)
+    );
+
+    opacity: var(--petal-opacity);
+    filter: blur(.25px);
+
+    transform: rotate(var(--petal-rotation));
+    animation: petalFlow var(--petal-duration) linear var(--petal-delay) infinite;
+
+    pointer-events: none;
+}
+
+@keyframes petalFlow {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate3d(35px, 25vh, 0) rotate(100deg);
+    }
+
+    50% {
+        transform: translate3d(-25px, 52vh, 0) rotate(210deg);
+    }
+
+    75% {
+        transform: translate3d(40px, 78vh, 0) rotate(300deg);
+    }
+
+    100% {
+        transform: translate3d(-15px, 112vh, 0) rotate(420deg);
+    }
+}
+
+/* Keep page content above background petals */
+.levels-container {
+    z-index: 2;
+}
+
+/* Header */
+.top-header {
+    border-bottom-color: rgba(151, 117, 196, .18);
+}
+
+.brand-info h2 {
+    color: #39284f;
+}
+
+.brand-info h2 span {
+    color: #a36bd5;
+}
+
+.brand-info p {
+    color: #8e7c9f;
+}
+
+.header-label {
+    color: #9b62bc;
+}
+
+.live-dot {
+    background: #d879b5;
+    box-shadow: 0 0 10px rgba(216, 121, 181, .55);
+}
+
+/* Back button */
+.back-button {
+    background: rgba(255, 255, 255, .68);
+    border-color: rgba(170, 133, 204, .25);
+    color: #654d79;
+    box-shadow: 0 5px 18px rgba(105, 73, 135, .06);
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    border-color: #c18bdf;
+    color: #9859b9;
+    background: #fff;
+}
+
+/* Section headings outside the cards */
+.section-heading h2 {
+    color: #352348;
+}
+
+.section-heading p {
+    color: #897895;
+}
+
+.section-label {
+    color: #ad6fc9;
+}
+
+.level-count {
+    background: rgba(255, 255, 255, .72);
+    border-color: rgba(180, 139, 215, .3);
+    box-shadow: 0 5px 18px rgba(116, 79, 145, .06);
+}
+
+.level-count strong {
+    color: #a36bc9;
+}
+
+.level-count small {
+    color: #927e9d;
+}
+
+/* Standards instruction panel */
+.standards-instruction {
+    border-color: rgba(184, 145, 219, .32);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .92),
+        rgba(248, 238, 255, .91),
+        rgba(255, 239, 247, .9)
+    );
+
+    box-shadow: 0 12px 35px rgba(125, 88, 157, .08);
+}
+
+.instruction-heading h3 {
+    color: #39264e;
+}
+
+.instruction-heading p {
+    color: #87748f;
+}
+
+.instruction-icon {
+    background: rgba(188, 143, 224, .15);
+    color: #9b67c2;
+}
+
+.standards-table-wrapper {
+    border-color: rgba(173, 139, 201, .25);
+}
+
+.standards-table {
+    color: #4d3a5c;
+}
+
+.standards-table thead {
+    background: rgba(199, 164, 230, .2);
+}
+
+.standards-table th {
+    color: #8554a6;
+}
+
+.standards-table td {
+    color: #574665;
+    border-top-color: rgba(173, 139, 201, .17);
+}
+
+.standards-table tbody tr:hover {
+    background: rgba(202, 168, 231, .12);
+}
+
+.instruction-footer {
+    color: #786681;
+}
+
+/* Information panel */
+.information-card {
+    background: rgba(255, 255, 255, .75);
+    border-color: rgba(177, 143, 218, .25);
+    box-shadow: 0 8px 25px rgba(115, 80, 145, .05);
+}
+
+.info-icon {
+    color: #a36bc9;
+}
+
+.information-card p {
+    color: #786681;
+}
+
+/* Empty state */
+.empty-state h3 {
+    color: #49345b;
+}
+
+.empty-state p {
+    color: #8b7896;
+}
+
+/* Footer */
+.page-footer {
+    border-top-color: rgba(151, 117, 196, .2);
+}
+
+.page-footer h3 {
+    color: #39284f;
+}
+
+.page-footer h3 span {
+    color: #a36bc9;
+}
+
+.page-footer p {
+    color: #8c7899;
+}
+
+.page-footer small {
+    color: #a18eaa;
+}
+
+/* Light bottom navigation */
+.bottom-navigation {
+    background: rgba(255, 250, 255, .92);
+    border-top-color: rgba(166, 129, 197, .22);
+    box-shadow: 0 -8px 28px rgba(105, 73, 135, .08);
+    backdrop-filter: blur(22px);
+}
+
+.nav-item {
+    color: #a18da9;
+}
+
+.nav-item.active {
+    color: #a35fc2;
+}
+
+.nav-item:hover {
+    color: #bd7bcf;
+}
+
+/* Tablet navigation border */
+@media (min-width: 600px) {
+    .bottom-navigation {
+        border: 1px solid rgba(166, 129, 197, .25);
+        box-shadow: 0 8px 30px rgba(105, 73, 135, .12);
+    }
+}
+
+/* Reduce petal movement when requested */
+@media (prefers-reduced-motion: reduce) {
+    .floating-petal {
+        animation: none !important;
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   QUEST 2026 - PASTEL LEVEL CARD THEME
+========================================== */
+
+/* Level A - Peach */
+.level-card.level-a {
+    --level-color: #C47A35;
+    --level-bg: rgba(255, 190, 130, .25);
+}
+
+/* Level B - Mint Green */
+.level-card.level-b {
+    --level-color: #41976A;
+    --level-bg: rgba(145, 220, 169, .25);
+}
+
+/* Level C - Lavender */
+.level-card.level-c {
+    --level-color: #8862D0;
+    --level-bg: rgba(187, 163, 245, .28);
+}
+
+/* Level D - Blush Pink */
+.level-card.level-d {
+    --level-color: #C45C94;
+    --level-bg: rgba(235, 166, 202, .28);
+}
+
+/* Light glass card backgrounds */
+.level-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .97),
+        var(--level-bg),
+        rgba(255, 255, 255, .88)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--level-color) 32%,
+        white
+    );
+
+    box-shadow:
+        0 8px 24px rgba(100, 70, 130, .07),
+        inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+
+/* Card heading */
+.level-card h3 {
+    color: #382747;
+}
+
+/* Card description */
+.level-card p {
+    color: #806f8d;
+}
+
+/* Category text */
+.level-category {
+    color: var(--level-color);
+}
+
+/* Status badge */
+.level-status {
+    background: var(--level-bg);
+    border-color: color-mix(
+        in srgb,
+        var(--level-color) 30%,
+        white
+    );
+    color: var(--level-color);
+}
+
+/* Level letter */
+.level-letter {
+    background: var(--level-bg);
+    border-color: color-mix(
+        in srgb,
+        var(--level-color) 30%,
+        white
+    );
+    color: var(--level-color);
+}
+
+/* Bottom section */
+.level-bottom {
+    border-top-color: color-mix(
+        in srgb,
+        var(--level-color) 18%,
+        white
+    );
+    color: var(--level-color);
+}
+
+/* Arrow */
+.level-arrow {
+    background: var(--level-bg);
+    border-color: color-mix(
+        in srgb,
+        var(--level-color) 30%,
+        white
+    );
+    color: var(--level-color);
+}
+
+/* Decorative card glow */
+.level-card-glow {
+    opacity: .15;
+}
+
+/* Hover effect */
+@media (hover: hover) and (pointer: fine) {
+
+    .level-card:hover {
+        background: linear-gradient(
+            145deg,
+            #ffffff,
+            var(--level-bg)
+        );
+
+        box-shadow:
+            0 16px 35px color-mix(
+                in srgb,
+                var(--level-color) 18%,
+                transparent
+            ),
+            0 5px 15px rgba(100, 70, 130, .08);
+    }
+
+    .level-card:hover .level-arrow {
+        background: var(--level-color);
+        color: white;
+    }
+}
+
+/* Event banner */
+.event-banner {
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, .96),
+        rgba(244, 233, 255, .94),
+        rgba(255, 235, 246, .96)
+    );
+
+    border-color: rgba(185, 145, 215, .35);
+
+    box-shadow: 0 10px 28px rgba(125, 88, 157, .08);
+}
+
+.banner-content h1 {
+    color: #39264e;
+}
+
+.banner-content p {
+    color: #86738f;
+}
+
+.banner-icon {
+    background: linear-gradient(
+        135deg,
+        #f6e8ff,
+        #ffeaf4
+    );
+
+    border-color: rgba(185, 145, 215, .3);
+}
+
+.event-id {
+    background: #f0e5ff;
+    color: #9667bf;
+}
+
+/* Standards card */
+.standards-instruction {
+    box-shadow: 0 12px 30px rgba(125, 88, 157, .08);
+}
+
+/* Smooth card colour transition */
+.level-card,
+.level-card * {
+    transition:
+        background-color .3s ease,
+        border-color .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .level-card,
+    .level-card * {
+        transition: none !important;
+    }
+}

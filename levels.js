@@ -353,3 +353,122 @@ if (backButton) {
 // ---------- INITIALIZE ----------
 
 displayLevels();
+
+
+
+/* ==========================================
+   QUEST 2026 - FLOATING PETAL BACKGROUND
+   Additional effect - does not modify level cards
+========================================== */
+
+(function createFloatingPetals() {
+
+    const background = document.querySelector(".background-effects");
+
+    if (!background) return;
+
+    // Avoid creating duplicate petals
+    if (background.querySelector(".floating-petal")) return;
+
+    // Do not animate if the user prefers reduced motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    const petalColours = [
+        "#f5a8d3",
+        "#d8b5ff",
+        "#c5a7f5",
+        "#ffc4df",
+        "#e9c4ff",
+        "#f6c8e7"
+    ];
+
+    const petalCount = window.innerWidth < 600 ? 12 : 20;
+
+    for (let i = 0; i < petalCount; i++) {
+
+        const petal = document.createElement("span");
+
+        petal.className = "floating-petal";
+
+        const size = Math.random() * 10 + 8;
+        const colour = petalColours[
+            Math.floor(Math.random() * petalColours.length)
+        ];
+
+        petal.style.setProperty(
+            "--petal-left",
+            `${Math.random() * 100}%`
+        );
+
+        petal.style.setProperty(
+            "--petal-size",
+            `${size}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-color",
+            colour
+        );
+
+        petal.style.setProperty(
+            "--petal-duration",
+            `${Math.random() * 9 + 12}s`
+        );
+
+        petal.style.setProperty(
+            "--petal-delay",
+            `${Math.random() * -20}s`
+        );
+
+        petal.style.setProperty(
+            "--petal-opacity",
+            `${Math.random() * 0.35 + 0.25}`
+        );
+
+        petal.style.setProperty(
+            "--petal-rotation",
+            `${Math.random() * 360}deg`
+        );
+
+        background.appendChild(petal);
+    }
+
+})();
+
+
+/* ==========================================
+   SOFT PAGE ENTRANCE EFFECT
+   Does not change card animations
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const page = document.querySelector(".levels-container");
+
+    if (!page) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    page.animate(
+        [
+            {
+                opacity: 0,
+                transform: "translateY(12px)"
+            },
+            {
+                opacity: 1,
+                transform: "translateY(0)"
+            }
+        ],
+        {
+            duration: 650,
+            easing: "cubic-bezier(.2,.8,.2,1)",
+            fill: "both"
+        }
+    );
+
+});

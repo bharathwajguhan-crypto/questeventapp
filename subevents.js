@@ -616,3 +616,212 @@ if (backButton) {
 
 // ---------- INITIALIZE ----------
 displaySubEvents();
+
+
+
+/* ==========================================
+   QUEST 2027 - PREMIUM PETAL ANIMATION
+   Reliable Floating Background Generator
+========================================== */
+
+(function questFloatingPetals() {
+
+    // Prevent duplicate execution
+    if (window.questPetalsInitialized) return;
+
+    window.questPetalsInitialized = true;
+
+    // ======================================
+    // 1. CREATE PETAL LAYER
+    // ======================================
+
+    const petalLayer = document.createElement("div");
+
+    petalLayer.className = "petal-layer";
+    petalLayer.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(petalLayer);
+
+    // ======================================
+    // 2. PETAL COLOURS
+    // ======================================
+
+    const colors = [
+        "petal-pink",
+        "petal-lavender",
+        "petal-peach",
+        "petal-white",
+        "petal-cyan"
+    ];
+
+    // ======================================
+    // 3. RANDOM GENERATOR
+    // ======================================
+
+    const random = (min, max) =>
+        Math.random() * (max - min) + min;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    // ======================================
+    // 4. RESPONSIVE PETAL COUNT
+    // ======================================
+
+    function getPetalCount() {
+
+        if (reducedMotion.matches) return 8;
+
+        return window.innerWidth <= 600 ? 22 : 40;
+    }
+
+    // ======================================
+    // 5. CREATE INDIVIDUAL PETAL
+    // ======================================
+
+    function createPetal() {
+
+        const petal = document.createElement("div");
+
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        petal.className = `floating-petal ${color}`;
+
+        // Random dimensions
+        const width = random(9, 21);
+        const height = width * random(1.3, 1.8);
+
+        // Random position
+        const startX = random(0, 100);
+
+        // Random animation settings
+        const duration = random(12, 25);
+        const delay = random(-25, 0);
+
+        // Random floating direction
+        const drift = random(-180, 180);
+
+        // Random rotation
+        const rotation = random(-180, 180);
+
+        // Random transparency
+        const opacity = random(0.35, 0.8);
+
+        // Apply properties
+        petal.style.setProperty(
+            "--petal-width", `${width}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-height", `${height}px`
+        );
+
+        petal.style.setProperty(
+            "--start-x", `${startX}%`
+        );
+
+        petal.style.setProperty(
+            "--fall-duration", `${duration}s`
+        );
+
+        petal.style.setProperty(
+            "--fall-delay", `${delay}s`
+        );
+
+        petal.style.setProperty(
+            "--drift-x", `${drift}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-opacity", opacity
+        );
+
+        // Reduced motion: static decorative petals
+        if (reducedMotion.matches) {
+
+            petal.style.top = `${random(5, 95)}%`;
+            petal.style.left = `${startX}%`;
+
+            petal.style.animation = "none";
+
+            petal.style.transform =
+                `rotate(${rotation}deg)`;
+
+            petal.style.opacity = "0.2";
+        }
+
+        return petal;
+    }
+
+    // ======================================
+    // 6. GENERATE PETALS
+    // ======================================
+
+    function generatePetals() {
+
+        const fragment = document.createDocumentFragment();
+
+        petalLayer.innerHTML = "";
+
+        const total = getPetalCount();
+
+        for (let i = 0; i < total; i++) {
+
+            fragment.appendChild(createPetal());
+
+        }
+
+        petalLayer.appendChild(fragment);
+
+        console.log(
+            `QUEST 2027: ${total} petals generated 🌸`
+        );
+    }
+
+    // ======================================
+    // 7. INITIALIZE
+    // ======================================
+
+    generatePetals();
+
+    // ======================================
+    // 8. RESPONSIVE SCREEN SUPPORT
+    // ======================================
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+            generatePetals();
+        }, 200);
+
+    }, { passive: true });
+
+    // ======================================
+    // 9. REDUCED MOTION SUPPORT
+    // ======================================
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+            "change",
+            generatePetals
+        );
+
+    } else {
+
+        reducedMotion.addListener(generatePetals);
+
+    }
+
+    console.log(
+        "🌸 QUEST 2027 Floating Petals Activated!"
+    );
+
+})();

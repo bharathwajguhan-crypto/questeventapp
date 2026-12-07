@@ -304,13 +304,145 @@ function loadMarkRecords() {
 
     });
 
+
+    // ======================================
+    // PREMIUM FLOATING PETAL ANIMATION
+    // QUEST 2027 ADMIN PORTAL
+    // ======================================
+
+    function initializeFloatingPetals() {
+
+        // Prevent duplicate petal layers
+        if (document.querySelector(".petal-layer")) {
+            return;
+        }
+
+        // Respect reduced-motion preference
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        if (reducedMotion.matches) {
+            return;
+        }
+
+        // Create background petal layer
+        const petalLayer = document.createElement("div");
+
+        petalLayer.className = "petal-layer";
+        petalLayer.setAttribute("aria-hidden", "true");
+
+        // Soft pastel petal colors
+        const petalColors = [
+            "#ffc4dc",  // Soft pink
+            "#d9c5ff",  // Lavender
+            "#ffd5b8",  // Peach
+            "#ffffff",  // White
+            "#bdefff"   // Light cyan
+        ];
+
+        // Responsive petal quantity
+        const isMobile = window.innerWidth <= 600;
+
+        const petalCount = isMobile ? 22 : 40;
+
+        const fragment = document.createDocumentFragment();
+
+        // Generate petals
+        for (let i = 0; i < petalCount; i++) {
+
+            const petal = document.createElement("span");
+
+            petal.className = "floating-petal";
+
+            // Random size
+            const size = Math.random() * 12 + 9;
+
+            // Random animation speed
+            const duration = Math.random() * 16 + 15;
+
+            // Random horizontal position
+            const left = Math.random() * 100;
+
+            // Random starting rotation
+            const rotation = Math.random() * 360;
+
+            // Random horizontal movement
+            const drift = Math.random() * 200 - 100;
+
+            // Random transparency
+            const opacity = Math.random() * 0.35 + 0.35;
+
+            // Random pastel color
+            const color =
+                petalColors[
+                    Math.floor(Math.random() * petalColors.length)
+                ];
+
+            // Different starting animation times
+            const delay = -(Math.random() * duration);
+
+            petal.style.left = `${left}%`;
+
+            petal.style.setProperty(
+                "--petal-size",
+                `${size}px`
+            );
+
+            petal.style.setProperty(
+                "--fall-duration",
+                `${duration}s`
+            );
+
+            petal.style.setProperty(
+                "--fall-delay",
+                `${delay}s`
+            );
+
+            petal.style.setProperty(
+                "--start-rotation",
+                `${rotation}deg`
+            );
+
+            petal.style.setProperty(
+                "--drift",
+                `${drift}px`
+            );
+
+            petal.style.setProperty(
+                "--petal-opacity",
+                opacity
+            );
+
+            petal.style.setProperty(
+                "--petal-color",
+                color
+            );
+
+            fragment.appendChild(petal);
+        }
+
+        petalLayer.appendChild(fragment);
+
+        // Place behind dashboard content
+        document.body.prepend(petalLayer);
+
+        console.log("QUEST 2027 Premium Petals Initialized");
+    }
+
+
+ 
     // ======================================
     // 10. INITIALIZE ADMIN PORTAL
     // ======================================
 
+    // Start premium floating petal animation
+    initializeFloatingPetals();
+
+    // Load admin data
     loadMarkRecords();
     updateJudgeStatistics();
 
-    console.log("QUEST 2026 Admin Portal Loaded Successfully");
+    console.log("QUEST 2027 Admin Portal Loaded Successfully");
 
-});
+}); // CLOSE DOMContentLoaded EVENT LISTENER

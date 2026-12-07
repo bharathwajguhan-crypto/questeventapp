@@ -1399,3 +1399,566 @@ a {
         transition: none !important;
     }
 }
+
+
+
+/* ==========================================
+   QUEST 2027 - LIGHT PASTEL THEME
+   Matching QUEST 2027 Levels Page
+========================================== */
+
+:root {
+    --bg: #f9f2ff;
+    --white: #ffffff;
+    --muted: #81758f;
+    --teal: #65bfc2;
+    --purple: #a47bd1;
+    --border: rgba(147, 113, 177, .18);
+    --glass: rgba(255, 255, 255, .62);
+
+    --text-main: #382b4c;
+    --text-muted: #897c98;
+}
+
+/* MAIN PAGE */
+body {
+    background: #f8efff !important;
+    color: var(--text-main) !important;
+}
+
+/* LIGHT GRADIENT BACKGROUND */
+.background-effects {
+    background:
+        radial-gradient(
+            ellipse at 8% 10%,
+            rgba(255, 190, 219, .65),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 92% 15%,
+            rgba(210, 190, 255, .65),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 15% 90%,
+            rgba(190, 210, 255, .55),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            rgba(255, 205, 215, .65),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #fff0f6,
+            #f4edff,
+            #fff5f0,
+            #edfaff
+        ) !important;
+}
+
+/* SOFT BACKGROUND GLOWS */
+.glow {
+    opacity: .3;
+    filter: blur(45px);
+}
+
+.glow-one {
+    background: #e6a9e9;
+}
+
+.glow-two {
+    background: #a8e8ed;
+}
+
+/* HEADER */
+.top-header {
+    border-color: rgba(139, 107, 164, .18);
+}
+
+.brand-info h2 {
+    color: #392b4c;
+}
+
+.brand-info h2 span {
+    color: #a17acb;
+}
+
+.brand-info p {
+    color: #94849f;
+}
+
+.header-label {
+    color: #a36eae;
+}
+
+/* BACK BUTTON */
+.back-button {
+    background: rgba(255,255,255,.72);
+    color: #645273;
+    border-color: rgba(158,126,181,.22);
+    box-shadow: 0 4px 15px rgba(115,85,140,.06);
+}
+
+.back-button:active {
+    background: #f9eafa;
+}
+
+/* EVENT BANNER */
+.event-banner {
+    border-color: rgba(186,151,211,.3);
+
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,.83),
+        rgba(255,229,241,.78),
+        rgba(233,231,255,.78)
+    );
+
+    box-shadow:
+        0 10px 30px rgba(130,100,160,.08),
+        inset 0 1px 0 white;
+}
+
+.banner-icon {
+    background: linear-gradient(
+        135deg,
+        #ffe0ee,
+        #e9ddff
+    );
+
+    border-color: rgba(180,140,200,.25);
+}
+
+.section-label {
+    color: #a578b7;
+}
+
+.banner-content h1 {
+    color: #382b4c;
+}
+
+.banner-content p {
+    color: #887a96;
+}
+
+/* SELECTED LEVEL */
+.selected-level {
+    border-color: rgba(117,190,171,.35);
+
+    background: linear-gradient(
+        110deg,
+        rgba(224,255,242,.8),
+        rgba(240,231,255,.8)
+    );
+
+    box-shadow: 0 5px 18px rgba(110,160,145,.06);
+}
+
+.selected-level-left span {
+    color: #8c7d98;
+}
+
+.selected-level-left h3 {
+    color: #41314f;
+}
+
+.level-status {
+    color: #4caa8b;
+}
+
+/* SECTION HEADING */
+.section-heading h2 {
+    color: #392b4c;
+}
+
+.section-heading p {
+    color: #8b7e99;
+}
+
+/* EVENT COUNT */
+.event-count {
+    border-color: rgba(178,140,210,.3);
+    background: rgba(255,255,255,.65);
+}
+
+.event-count strong {
+    color: #a27bc8;
+}
+
+.event-count small {
+    color: #93849e;
+}
+
+/* ==========================================
+   PREMIUM LIGHT GLASS SUB-EVENT CARDS
+========================================== */
+
+.subevent-grid {
+    perspective: 1000px;
+}
+
+.subevent-card {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center;
+
+    min-height: 105px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--card-color) 30%,
+        white
+    );
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.88),
+        rgba(255,255,255,.57)
+    );
+
+    box-shadow:
+        0 8px 24px rgba(110,85,140,.08),
+        inset 0 1px 0 rgba(255,255,255,.95);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.subevent-card::before {
+    opacity: .17;
+}
+
+.subevent-card::after {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.8),
+        transparent
+    );
+}
+
+.subevent-content h3 {
+    color: #443450;
+}
+
+.subevent-number {
+    color: #a08baa;
+}
+
+.subevent-content p {
+    color: #897d96;
+    font-size: 8px;
+    line-height: 1.6;
+}
+
+.subevent-select-label {
+    color: var(--card-color);
+}
+
+.subevent-icon {
+    background: color-mix(
+        in srgb,
+        var(--card-color) 16%,
+        white
+    );
+
+    border-color: color-mix(
+        in srgb,
+        var(--card-color) 30%,
+        white
+    );
+}
+
+.subevent-arrow {
+    background: rgba(255,255,255,.75);
+}
+
+/* CARD HOVER */
+@media (hover: hover) and (pointer: fine) {
+
+    .subevent-card:hover {
+        background: rgba(255,255,255,.96);
+
+        box-shadow:
+            0 15px 35px rgba(110,85,140,.14),
+            0 0 20px color-mix(
+                in srgb,
+                var(--card-color) 17%,
+                transparent
+            );
+    }
+}
+
+/* EMPTY STATE */
+.empty-state {
+    background: rgba(255,255,255,.72);
+    border-color: rgba(160,125,185,.22);
+}
+
+.empty-state h3 {
+    color: #453550;
+}
+
+.empty-state p {
+    color: #897d96;
+}
+
+/* INFORMATION CARD */
+.information-card {
+    border-color: rgba(142,178,213,.3);
+
+    background: linear-gradient(
+        120deg,
+        rgba(225,245,255,.85),
+        rgba(243,233,255,.8)
+    );
+}
+
+.information-card p {
+    color: #71647f;
+}
+
+.info-icon {
+    color: #8b91d1;
+}
+
+/* FOOTER */
+.page-footer {
+    border-color: rgba(139,107,164,.2);
+}
+
+.page-footer h3 {
+    color: #40314e;
+}
+
+.page-footer h3 span {
+    color: #a47bc9;
+}
+
+.page-footer p {
+    color: #8b7d99;
+}
+
+.page-footer small {
+    color: #9b8da5;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-navigation {
+    background: rgba(255,255,255,.88);
+
+    border: 1px solid rgba(160,130,185,.2);
+
+    box-shadow:
+        0 -5px 25px rgba(110,85,140,.07);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.nav-item {
+    color: #a195ac;
+}
+
+.nav-item.active {
+    color: #a477c4;
+}
+
+.nav-item.active span {
+    text-shadow: 0 0 12px rgba(185,145,220,.35);
+}
+
+/* ==========================================
+   LIGHT THEME PETALS
+========================================== */
+
+.floating-petal {
+    box-shadow:
+        0 2px 12px var(--petal-glow),
+        inset 2px 2px 5px rgba(255,255,255,.85);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+/* ==========================================
+   QUEST 2027 - FLOATING PETAL EFFECT
+   FIXED VERSION
+========================================== */
+
+.petal-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none !important;
+
+    contain: layout paint;
+}
+
+.floating-petal {
+    position: absolute;
+    top: -50px;
+    left: var(--start-x);
+
+    width: var(--petal-width);
+    height: var(--petal-height);
+
+    border-radius: 85% 0 85% 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.95),
+        var(--petal-color) 55%,
+        rgba(255,255,255,.55)
+    );
+
+    opacity: var(--petal-opacity);
+
+    box-shadow:
+        0 2px 12px var(--petal-glow),
+        inset 2px 2px 5px rgba(255,255,255,.8);
+
+    pointer-events: none !important;
+
+    will-change: transform;
+
+    animation:
+        petalFall var(--fall-duration) linear
+        var(--fall-delay) infinite;
+}
+
+/* PETAL VEIN */
+.floating-petal::after {
+    content: "";
+
+    position: absolute;
+    top: 15%;
+    left: 50%;
+
+    width: 1px;
+    height: 70%;
+
+    background: rgba(255,255,255,.7);
+
+    transform: rotate(-25deg);
+}
+
+/* FALLING MOVEMENT */
+@keyframes petalFall {
+
+    0% {
+        transform:
+            translate3d(0, -10vh, 0)
+            rotate(0deg);
+    }
+
+    25% {
+        transform:
+            translate3d(
+                calc(var(--drift-x) * .5),
+                25vh,
+                0
+            )
+            rotate(110deg);
+    }
+
+    50% {
+        transform:
+            translate3d(
+                calc(var(--drift-x) * -.2),
+                55vh,
+                0
+            )
+            rotate(230deg);
+    }
+
+    75% {
+        transform:
+            translate3d(
+                calc(var(--drift-x) * .7),
+                85vh,
+                0
+            )
+            rotate(310deg);
+    }
+
+    100% {
+        transform:
+            translate3d(
+                var(--drift-x),
+                115vh,
+                0
+            )
+            rotate(450deg);
+    }
+}
+
+/* PASTEL COLOURS */
+
+.petal-pink {
+    --petal-color: #ffb9d2;
+    --petal-glow: rgba(255,185,210,.6);
+}
+
+.petal-lavender {
+    --petal-color: #cbb0ff;
+    --petal-glow: rgba(203,176,255,.6);
+}
+
+.petal-peach {
+    --petal-color: #ffc6a5;
+    --petal-glow: rgba(255,198,165,.6);
+}
+
+.petal-white {
+    --petal-color: #ffffff;
+    --petal-glow: rgba(255,255,255,.7);
+}
+
+.petal-cyan {
+    --petal-color: #a9eaf0;
+    --petal-glow: rgba(169,234,240,.6);
+}
+
+/* KEEP CONTENT ABOVE PETALS */
+
+.subevents-container {
+    position: relative;
+    z-index: 2;
+}
+
+.bottom-navigation {
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-petal {
+        animation: none !important;
+        will-change: auto;
+    }
+
+}
