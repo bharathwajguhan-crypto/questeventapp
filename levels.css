@@ -1465,6 +1465,7 @@ a {
 
 }
 
+<<<<<<< HEAD
 
 
 
@@ -1986,4 +1987,143 @@ body {
     .level-card * {
         transition: none !important;
     }
+=======
+/* QUEST 2027 Royal Blue + White visual theme */
+:root {
+    --bg: #EFF6FF;
+    --surface: #FFFFFF;
+    --surface-light: #DBEAFE;
+    --primary: #1D4ED8;
+    --secondary: #1E40AF;
+    --white: #FFFFFF;
+    --muted: #64748B;
+    --heading: #1E3A8A;
+    --border: #E2E8F0;
+    --card: #FFFFFF;
+    --card-hover: #DBEAFE;
+    --glass: #FFFFFF;
+    --purple: #1D4ED8;
+    --teal: #1D4ED8;
+    --cyan: #1D4ED8;
+}
+
+html, body {
+    background: #EFF6FF !important;
+    color: #1E293B !important;
+}
+
+body::before, body::after,
+.ambient, .glow, .visual-glow, .closing-orb,
+.background-effects, .grid-pattern {
+    background: #DBEAFE !important;
+    box-shadow: none !important;
+}
+.ambient, .glow, body::before, body::after { opacity: .12 !important; }
+
+.site-header, .top-header, .header, .bottom-navigation,
+.preview-topbar, .site-footer, .dashboard-footer, .page-footer,
+.login-footer, .footer, .preview-footer {
+    background: #1E3A8A !important;
+    border-color: #E2E8F0 !important;
+    color: #FFFFFF !important;
+}
+.site-header *, .top-header *, .header *, .bottom-navigation *,
+.preview-topbar *, .site-footer *, .dashboard-footer *, .page-footer *,
+.login-footer *, .footer *, .preview-footer * { color: #FFFFFF !important; }
+
+[class*="card"], [class*="panel"], [class*="banner"],
+.form-section, .scoring-section, .events-section, .level-section,
+.subevent-section, .records-section, .welcome-section, .role-section,
+.login-card, .management-card, .stat-card, .information-card,
+.competition-card, .total-card, .score-preview, .event-showcase,
+.journey-card, .showcase-card, .dashboard-preview, .closing-card {
+    background: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #1E293B !important;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, .08) !important;
+}
+[class*="card"] *, [class*="panel"] *, [class*="banner"] *,
+.form-section *, .scoring-section *, .events-section *, .level-section *,
+.subevent-section *, .records-section *, .welcome-section *, .role-section *,
+.login-card *, .management-card *, .stat-card *, .information-card *,
+.competition-card *, .total-card *, .score-preview *, .event-showcase *,
+.journey-card *, .showcase-card *, .dashboard-preview *, .closing-card * {
+    color: #1E293B;
+}
+
+h1, h2, h3, h4, .section-heading, .section-title, .page-heading,
+.instruction-heading, .criteria-heading, .brand-info, .brand-copy {
+    color: #1E3A8A !important;
+}
+small, .muted, .secondary, .description, .section-description,
+.hero-description, .welcome-label, .section-label, .header-label,
+.table-note, .copyright, .footer-line, .remember-label, .secure-label,
+.preview-label, .preview-user, .user-role, .brand-info small,
+.brand-copy small, .page-footer, .dashboard-footer {
+    color: #64748B !important;
+}
+
+a, .brand-copy em, .brand-info h2 span, .gradient-text,
+.section-heading span, .section-title span, .event-count,
+.search-icon, .input-icon, .management-icon, .stat-icon {
+    color: #1D4ED8 !important;
+}
+.gradient-text { background: none !important; -webkit-text-fill-color: #1D4ED8 !important; }
+
+button, .button, .button-primary, .header-action, .login-button,
+.submit-button, .logout-button, .logout, .method-button.active,
+.back-button, .cancel-button, .nav-item.active, .role-option.active,
+.menu-toggle, .scroll-progress, .event-count {
+    background: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, .12) !important;
+}
+button:hover, .button:hover, .button-primary:hover, .login-button:hover,
+.submit-button:hover, .logout-button:hover, .logout:hover {
+    background: #1E40AF !important;
+    border-color: #1E40AF !important;
+}
+.nav-item, .method-button, .role-option, .button-quiet,
+.floating-chip, .chip, .standard-badge, .event-id, .admin-badge {
+    background: #DBEAFE !important;
+    border-color: #E2E8F0 !important;
+    color: #1E3A8A !important;
+}
+input, select, textarea, .search-box, .input-wrapper {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    border-color: #E2E8F0 !important;
+    box-shadow: none !important;
+}
+input::placeholder, textarea::placeholder { color: #64748B !important; }
+input:focus, select:focus, textarea:focus, .search-box:focus-within {
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, .12) !important;
+}
+table, th, td { border-color: #E2E8F0 !important; }
+th { background: #1E3A8A !important; color: #FFFFFF !important; }
+tr:nth-child(even) { background: #DBEAFE !important; }
+
+.live-dot, .status-dot, .chip-dot { background: #1D4ED8 !important; box-shadow: 0 0 0 3px rgba(29, 78, 216, .12) !important; }
+* { box-shadow: none !important; color: #1E293B !important; }
+[class*="card"], [class*="panel"], [class*="banner"], .form-section, .scoring-section, .events-section, .level-section, .subevent-section, .records-section, .welcome-section, .role-section, .button, button { box-shadow: 0 4px 14px rgba(30, 58, 138, .08) !important; }
+*, *::before, *::after { text-shadow: none !important; }
+
+/* Readable text contrast for blue controls and mobile navigation */
+.site-header a, .site-header .brand-copy em, .top-header a,
+.header a { color: #FFFFFF !important; }
+button, button *, .button, .button *, .button-primary *,
+.header-action *, .login-button *, .submit-button *,
+.logout-button *, .logout *, .back-button *, .cancel-button * {
+    color: #FFFFFF !important;
+}
+.bottom-navigation .nav-item:not(.active),
+.bottom-navigation .nav-item:not(.active) * {
+    color: #1E3A8A !important;
+}
+.bottom-navigation .nav-item.active,
+.bottom-navigation .nav-item.active * {
+    color: #FFFFFF !important;
+>>>>>>> bc230ad0508efbb1d8e7e70f14dfd7cb7719e769
 }
