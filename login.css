@@ -1256,7 +1256,6 @@ a:focus-visible {
     font-size: 17px;
 }
 
-<<<<<<< HEAD
 /* MOBILE */
 
 @media (max-width: 480px) {
@@ -1275,7 +1274,7 @@ a:focus-visible {
         font-size: 11px;
     }
 }
-=======
+
 .back-home:hover span {
     transform: translateX(-4px);
 }
@@ -1435,4 +1434,4 @@ button, button *, .button, .button *, .button-primary *,
 }
 .login-card .login-footer * { color: #FFFFFF !important; }
 .login-card .login-footer .copyright { color: #DBEAFE !important; }
->>>>>>> bc230ad0508efbb1d8e7e70f14dfd7cb7719e769
+

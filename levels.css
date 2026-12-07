@@ -1465,7 +1465,7 @@ a {
 
 }
 
-<<<<<<< HEAD
+
 
 
 
@@ -1987,7 +1987,7 @@ body {
     .level-card * {
         transition: none !important;
     }
-=======
+
 /* QUEST 2027 Royal Blue + White visual theme */
 :root {
     --bg: #EFF6FF;
@@ -2125,5 +2125,6 @@ button, button *, .button, .button *, .button-primary *,
 .bottom-navigation .nav-item.active,
 .bottom-navigation .nav-item.active * {
     color: #FFFFFF !important;
->>>>>>> bc230ad0508efbb1d8e7e70f14dfd7cb7719e769
+
 }
+};
