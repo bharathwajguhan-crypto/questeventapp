@@ -1,7 +1,7 @@
 
 /* =====================================================
-   QUEST 2026 - AUTHENTICATION + LOGIN ANIMATIONS
-   Judge & Admin Login
+   QUEST 2027 - AUTHENTICATION + LOGIN ANIMATIONS
+   Judge Login + Direct Admin Access
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("forgotPassword");
 
     const loginButton =
-        loginForm.querySelector(".login-button");
+        loginForm?.querySelector(".login-button");
 
     const loginCard =
         document.querySelector(".login-card");
@@ -37,25 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 2. LOGIN ACCOUNTS
+    // 2. JUDGE ACCOUNT
     // ======================================
 
-    const accounts = {
-
-        judge: {
-            username: "judge",
-            password: "judge1234",
-            role: "judge",
-            dashboard: "dashboard.html"
-        },
-
-        admin: {
-            username: "admin",
-            password: "admin1234",
-            role: "admin",
-            dashboard: "admin.html"
-        }
-
+    const judgeAccount = {
+        username: "judge",
+        password: "judge1234",
+        role: "judge",
+        dashboard: "dashboard.html"
     };
 
 
@@ -67,32 +56,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 4. ROLE SELECTION ANIMATION
+    // 4. ROLE SELECTION
     // ======================================
 
     roleButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
+            selectedRole =
+                button.dataset.role.toLowerCase();
+
+            // Update active selection.
             roleButtons.forEach(item => {
                 item.classList.remove("active");
             });
 
             button.classList.add("active");
 
-            selectedRole =
-                button.dataset.role.toLowerCase();
 
-            username.value = "";
-            password.value = "";
+            // ==================================
+            // DIRECT ADMIN ACCESS
+            // ==================================
 
-            loginMessage.textContent = "";
-            loginMessage.style.color = "#8d55a8";
+            if (selectedRole === "admin") {
 
-            loginButton.disabled = false;
-            loginButton.style.opacity = "1";
+                // Clear any previous session.
+                sessionStorage.clear();
 
-            // Small selection animation
+                // Create admin session.
+                sessionStorage.setItem(
+                    "questAuthenticated",
+                    "true"
+                );
+
+                sessionStorage.setItem(
+                    "questUserRole",
+                    "admin"
+                );
+
+                sessionStorage.setItem(
+                    "questUsername",
+                    "admin"
+                );
+
+                // Show optional success message.
+                if (loginMessage) {
+                    loginMessage.style.color = "#438b68";
+                    loginMessage.textContent =
+                        "Opening Admin Portal...";
+                }
+
+                // Open Admin Portal directly.
+                window.location.replace("admin.html");
+
+                return;
+            }
+
+
+            // ==================================
+            // JUDGE ROLE SELECTION
+            // ==================================
+
+            if (selectedRole === "judge") {
+
+                // Clear previous login fields.
+                username.value = "";
+                password.value = "";
+
+                if (loginMessage) {
+                    loginMessage.textContent = "";
+                }
+
+                if (loginButton) {
+                    loginButton.disabled = false;
+                    loginButton.style.opacity = "1";
+                }
+
+            }
+
+
+            // Selection animation.
             button.animate(
                 [
                     { transform: "scale(0.96)" },
@@ -114,25 +157,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. SHOW / HIDE PASSWORD
     // ======================================
 
-    if (togglePassword) {
+    if (togglePassword && password) {
 
         togglePassword.addEventListener("click", () => {
 
             const isPassword =
                 password.type === "password";
 
-            password.type = isPassword
-                ? "text"
-                : "password";
+            password.type = isPassword ? "text" : "password";
 
             togglePassword.textContent =
                 isPassword ? "◎" : "◉";
 
             togglePassword.setAttribute(
                 "aria-label",
-                isPassword
-                    ? "Hide password"
-                    : "Show password"
+                isPassword ? "Hide password" : "Show password"
             );
 
         });
@@ -149,12 +188,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             input.addEventListener("focus", () => {
                 input.closest(".input-wrapper")
-                    .classList.add("input-focused");
+                    ?.classList.add("input-focused");
             });
 
             input.addEventListener("blur", () => {
                 input.closest(".input-wrapper")
-                    .classList.remove("input-focused");
+                    ?.classList.remove("input-focused");
             });
 
         });
@@ -170,8 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.addEventListener("click", event => {
 
-            if (button.classList.contains("login-button") &&
-                button.disabled) {
+            if (
+                button.classList.contains("login-button") &&
+                button.disabled
+            ) {
                 return;
             }
 
@@ -189,9 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             button.appendChild(ripple);
 
-            setTimeout(() => {
-                ripple.remove();
-            }, 700);
+            setTimeout(() => ripple.remove(), 700);
 
         });
 
@@ -202,13 +241,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // 8. FLOATING LIGHT PARTICLES
     // ======================================
 
-    if (background &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+        background &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
 
         for (let i = 0; i < 22; i++) {
 
-            const particle =
-                document.createElement("span");
+            const particle = document.createElement("span");
 
             particle.className = "login-particle";
 
@@ -224,22 +264,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${Math.random() * 30 - 10}%`;
 
             particle.style.setProperty(
-                "--particle-size",
-                `${size}px`
+                "--particle-size", `${size}px`
             );
 
             particle.style.setProperty(
-                "--particle-duration",
-                `${duration}s`
+                "--particle-duration", `${duration}s`
             );
 
             particle.style.setProperty(
-                "--particle-drift",
-                `${drift}px`
+                "--particle-drift", `${drift}px`
             );
 
-            particle.style.animationDelay =
-                `${-delay}s`;
+            particle.style.animationDelay = `${-delay}s`;
 
             background.appendChild(particle);
 
@@ -262,38 +298,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const rect = loginCard.getBoundingClientRect();
 
-            const x =
-                (event.clientX - rect.left) / rect.width;
-
-            const y =
-                (event.clientY - rect.top) / rect.height;
-
-            const rotateY = (x - 0.5) * 3;
-            const rotateX = (0.5 - y) * 3;
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
 
             loginCard.style.setProperty(
                 "--card-rotate-x",
-                `${rotateX}deg`
+                `${(0.5 - y) * 3}deg`
             );
 
             loginCard.style.setProperty(
                 "--card-rotate-y",
-                `${rotateY}deg`
+                `${(x - 0.5) * 3}deg`
             );
 
         });
 
         loginCard.addEventListener("pointerleave", () => {
 
-            loginCard.style.setProperty(
-                "--card-rotate-x",
-                "0deg"
-            );
-
-            loginCard.style.setProperty(
-                "--card-rotate-y",
-                "0deg"
-            );
+            loginCard.style.setProperty("--card-rotate-x", "0deg");
+            loginCard.style.setProperty("--card-rotate-y", "0deg");
 
         });
 
@@ -301,15 +324,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 10. INPUT ERROR SHAKE
+    // 10. LOGIN ERROR
     // ======================================
 
     function showLoginError(message) {
 
-        loginMessage.style.color = "#c34e75";
-        loginMessage.textContent = message;
+        if (loginMessage) {
+            loginMessage.style.color = "#c34e75";
+            loginMessage.textContent = message;
+        }
 
-        loginCard.animate(
+        loginCard?.animate(
             [
                 { transform: "translateX(0)" },
                 { transform: "translateX(-5px)" },
@@ -327,136 +352,123 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 11. LOGIN AUTHENTICATION
+    // 11. JUDGE LOGIN AUTHENTICATION
     // ======================================
 
-    loginForm.addEventListener("submit", event => {
+    if (loginForm) {
 
-        event.preventDefault();
+        loginForm.addEventListener("submit", event => {
 
-        const enteredUsername =
-            username.value.trim();
+            event.preventDefault();
 
-        const enteredPassword =
-            password.value;
-
-        // EMPTY VALIDATION
-
-        if (!enteredUsername || !enteredPassword) {
-
-            showLoginError(
-                "Please enter your username and password."
-            );
-
-            return;
-
-        }
-
-
-        // GET SELECTED ACCOUNT
-
-        const account = accounts[selectedRole];
-
-        if (!account) {
-
-            showLoginError(
-                "Please select a valid portal."
-            );
-
-            return;
-
-        }
-
-
-        // VERIFY CREDENTIALS
-
-        if (
-            enteredUsername !== account.username ||
-            enteredPassword !== account.password
-        ) {
-
-            showLoginError(
-                `Invalid ${selectedRole} username or password.`
-            );
-
-            return;
-
-        }
-
-
-        // ==================================
-        // 12. SUCCESSFUL LOGIN
-        // ==================================
-
-        loginMessage.style.color = "#438b68";
-
-        loginMessage.textContent =
-            selectedRole === "judge"
-                ? "Judge login successful! Opening Judge Portal..."
-                : "Admin login successful! Opening Admin Portal...";
-
-
-        // CLEAR PREVIOUS SESSION
-
-        sessionStorage.clear();
-
-
-        // SAVE AUTHENTICATION DETAILS
-
-        sessionStorage.setItem(
-            "questAuthenticated",
-            "true"
-        );
-
-        sessionStorage.setItem(
-            "questUserRole",
-            account.role
-        );
-
-        sessionStorage.setItem(
-            "questUsername",
-            account.username
-        );
-
-
-        // RESET LOGIN BUTTON
-
-        loginButton.disabled = true;
-        loginButton.style.opacity = "0.7";
-
-
-        // SUCCESS ANIMATION
-
-        loginCard.animate(
-            [
-                { transform: "scale(1)" },
-                { transform: "scale(1.015)" },
-                { transform: "scale(1)" }
-            ],
-            {
-                duration: 450,
-                easing: "ease-out"
+            // Only judge login is handled here.
+            if (selectedRole !== "judge") {
+                return;
             }
-        );
+
+            const enteredUsername = username.value.trim();
+            const enteredPassword = password.value;
 
 
-        // ==================================
-        // 13. ROLE-BASED REDIRECTION
-        // ==================================
+            // Empty validation.
+            if (!enteredUsername || !enteredPassword) {
 
-        setTimeout(() => {
+                showLoginError(
+                    "Please enter your username and password."
+                );
 
-            window.location.replace(
-                account.dashboard
+                return;
+
+            }
+
+
+            // Verify judge credentials.
+            if (
+                enteredUsername !== judgeAccount.username ||
+                enteredPassword !== judgeAccount.password
+            ) {
+
+                showLoginError(
+                    "Invalid judge username or password."
+                );
+
+                return;
+
+            }
+
+
+            // ==================================
+            // SUCCESSFUL JUDGE LOGIN
+            // ==================================
+
+            if (loginMessage) {
+
+                loginMessage.style.color = "#438b68";
+
+                loginMessage.textContent =
+                    "Judge login successful! Opening Judge Portal...";
+
+            }
+
+
+            // Clear previous session.
+            sessionStorage.clear();
+
+
+            // Create judge session.
+            sessionStorage.setItem(
+                "questAuthenticated",
+                "true"
             );
 
-        }, 800);
+            sessionStorage.setItem(
+                "questUserRole",
+                "judge"
+            );
 
-    });
+            sessionStorage.setItem(
+                "questUsername",
+                judgeAccount.username
+            );
+
+
+            // Disable login button.
+            if (loginButton) {
+                loginButton.disabled = true;
+                loginButton.style.opacity = "0.7";
+            }
+
+
+            // Success animation.
+            loginCard?.animate(
+                [
+                    { transform: "scale(1)" },
+                    { transform: "scale(1.015)" },
+                    { transform: "scale(1)" }
+                ],
+                {
+                    duration: 450,
+                    easing: "ease-out"
+                }
+            );
+
+
+            // Redirect to Judge Dashboard.
+            setTimeout(() => {
+
+                window.location.replace(
+                    judgeAccount.dashboard
+                );
+
+            }, 800);
+
+        });
+
+    }
 
 
     // ======================================
-    // 14. FORGOT PASSWORD
+    // 12. FORGOT PASSWORD
     // ======================================
 
     if (forgotPassword) {
@@ -465,10 +477,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            loginMessage.style.color = "#9860b4";
+            if (loginMessage) {
 
-            loginMessage.textContent =
-                "Please contact the QUEST 2026 administrator for password assistance.";
+                loginMessage.style.color = "#9860b4";
+
+                loginMessage.textContent =
+                    "Please contact the QUEST 2027 administrator for password assistance.";
+
+            }
 
         });
 
@@ -476,11 +492,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 15. INITIALIZE LOGIN PAGE
+    // 13. INITIALIZE LOGIN PAGE
     // ======================================
 
     console.log(
-        "QUEST 2026 Pastel Authentication System Loaded"
+        "QUEST 2027 Authentication System Loaded Successfully"
     );
 
 });

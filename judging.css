@@ -947,3 +947,947 @@ button, button *, .button, .button *, .button-primary *,
 .bottom-navigation .nav-item.active * {
     color: #FFFFFF !important;
 }
+
+
+
+/* ==========================================
+   TOP THREE RANKING CARDS
+========================================== */
+
+.ranking-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rank-card {
+    padding: 23px;
+    border: 1px solid rgba(160, 145, 210, .2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .85);
+    box-shadow: 0 8px 25px rgba(80, 70, 130, .06);
+    transition: .3s ease;
+}
+
+.rank-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(80, 70, 130, .11);
+}
+
+.rank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.rank-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.rank-number {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #eeeaff;
+    color: #8874e5;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.rank-heading h3 {
+    font-size: 16px;
+    color: #302d48;
+}
+
+.rank-heading p {
+    margin-top: 4px;
+    color: #9290a5;
+    font-size: 11px;
+}
+
+.rank-marks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: #eeeaff;
+    color: #806bdc;
+}
+
+.rank-marks strong {
+    font-size: 23px;
+    line-height: 1.1;
+}
+
+.rank-marks small {
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rank-first {
+    border-left: 4px solid #e8b66e;
+}
+
+.rank-first .rank-number,
+.rank-first .rank-marks {
+    background: #fff2df;
+    color: #c88b3c;
+}
+
+.rank-second {
+    border-left: 4px solid #72c5a1;
+}
+
+.rank-second .rank-number,
+.rank-second .rank-marks {
+    background: #e6f8ef;
+    color: #409b72;
+}
+
+.rank-third {
+    border-left: 4px solid #a895ff;
+}
+
+.rank-third .rank-number,
+.rank-third .rank-marks {
+    background: #eeeaff;
+    color: #8874e5;
+}
+
+.total-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid rgba(168, 149, 255, .25);
+    border-radius: 18px;
+    background: linear-gradient(120deg, #f4efff, #eafaf8);
+}
+
+.total-card span {
+    color: #8170d4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.total-card p {
+    margin-top: 6px;
+    color: #89869e;
+    font-size: 12px;
+}
+
+.total-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    color: #7764d1;
+}
+
+.total-value strong {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.total-value small {
+    font-size: 13px;
+}
+
+.score-preview p {
+    margin-top: 5px;
+    color: #89869e;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .rank-card {
+        padding: 17px;
+    }
+
+    .rank-heading h3 {
+        font-size: 14px;
+    }
+
+    .rank-heading p {
+        font-size: 10px;
+    }
+
+    .rank-number {
+        width: 40px;
+        height: 40px;
+    }
+
+    .rank-marks {
+        min-width: 57px;
+        padding: 8px;
+    }
+
+    .rank-marks strong {
+        font-size: 20px;
+    }
+}
+
+/* SCHOOL DROPDOWN */
+
+.input-group select {
+    width: 100%;
+    padding: 15px 16px;
+
+    border: 1px solid rgba(150, 130, 190, 0.25);
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #333044;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.input-group select:focus {
+    border-color: #b58be8;
+    box-shadow: 0 0 0 4px rgba(181, 139, 232, 0.13);
+}
+
+.input-group select option {
+    background: #ffffff;
+    color: #333044;
+}
+
+
+/* ==========================================
+   QUEST 2027 - COMPLETE PASTEL THEME
+========================================== */
+
+:root {
+    --bg: #fff8fc;
+    --white: #ffffff;
+    --muted: #95879b;
+    --teal: #9edbd5;
+    --purple: #b99bdc;
+    --border: #f0e2ee;
+    --glass: rgba(255,255,255,.85);
+}
+
+/* PAGE BACKGROUND */
+html,
+body {
+    background: #fff8fc !important;
+    color: #594b63 !important;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 8% 8%, #fbe1ed 0%, transparent 35%),
+        radial-gradient(ellipse at 92% 25%, #e9def9 0%, transparent 35%),
+        radial-gradient(ellipse at 12% 85%, #ffe8d9 0%, transparent 32%),
+        radial-gradient(ellipse at 90% 90%, #def5f1 0%, transparent 32%),
+        #fff8fc !important;
+}
+
+/* BACKGROUND EFFECTS */
+.background-effects {
+    background: transparent !important;
+}
+
+.glow-one {
+    background: #e8b9d8 !important;
+    opacity: .25 !important;
+}
+
+.glow-two {
+    background: #bce8e2 !important;
+    opacity: .3 !important;
+}
+
+/* HEADER */
+.top-header {
+    border-color: #efdfed !important;
+}
+
+.brand-logo {
+    background: linear-gradient(135deg,#efc5dc,#d8c7f2) !important;
+    color: #66516f !important;
+}
+
+.brand-logo span {
+    color: #ffffff !important;
+}
+
+.brand-info h2,
+.brand-info h2 span {
+    color: #775c85 !important;
+}
+
+.brand-info p {
+    color: #a18fa5 !important;
+}
+
+.judge-badge {
+    color: #9a789c !important;
+}
+
+.live-dot {
+    background: #a9dcd2 !important;
+    box-shadow: 0 0 10px #a9dcd2 !important;
+}
+
+/* PAGE HEADING */
+.section-label {
+    color: #c27fa7 !important;
+}
+
+.page-heading h1 {
+    color: #594b63 !important;
+}
+
+.page-heading h1 span {
+    color: #b28bc9 !important;
+}
+
+.page-heading p {
+    color: #95879b !important;
+}
+
+/* COMPETITION CARD */
+.competition-card {
+    background: linear-gradient(
+        115deg,
+        #fbe5f0,
+        #eee5fa,
+        #e1f5f1
+    ) !important;
+
+    border: 1px solid #ead9ec !important;
+    box-shadow: 0 10px 28px rgba(177,139,177,.12) !important;
+}
+
+.competition-top h2 {
+    color: #594b63 !important;
+}
+
+.competition-icon {
+    background: rgba(255,255,255,.75) !important;
+}
+
+.competition-meta {
+    border-color: #eaddec !important;
+}
+
+.competition-meta small {
+    color: #95879b !important;
+}
+
+.competition-meta strong {
+    color: #9878ae !important;
+}
+
+/* FORM SECTIONS */
+.form-section {
+    background: rgba(255,255,255,.92) !important;
+    border: 1px solid #f0e3ef !important;
+    box-shadow: 0 9px 28px rgba(177,139,177,.09) !important;
+}
+
+.section-title h2 {
+    color: #65516f !important;
+}
+
+.section-title p {
+    color: #9b8da1 !important;
+}
+
+.title-icon {
+    background: #f4e8f5 !important;
+    color: #a582c1 !important;
+}
+
+/* INPUT LABELS */
+.input-group label,
+.criterion-top label {
+    color: #68566e !important;
+}
+
+/* INPUTS AND DROPDOWNS */
+.input-group input,
+.input-group select,
+.input-group textarea,
+.criterion-input {
+    background: #fffafd !important;
+    color: #594b63 !important;
+    border: 1px solid #eaddea !important;
+    border-radius: 12px;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #b3a4b6 !important;
+}
+
+.input-group select {
+    color-scheme: light !important;
+}
+
+.input-group select option {
+    background: #ffffff !important;
+    color: #594b63 !important;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus,
+.criterion-input:focus {
+    border-color: #c7a5db !important;
+    box-shadow: 0 0 0 4px rgba(199,165,219,.16) !important;
+}
+
+/* SCORING TOGGLE */
+.scoring-toggle {
+    background: #fff3f9 !important;
+    border: 1px solid #efdfed !important;
+}
+
+.method-button {
+    background: transparent !important;
+    color: #99869e !important;
+}
+
+.method-button.active {
+    background: linear-gradient(
+        110deg,
+        #edc8df,
+        #d9c9f0
+    ) !important;
+
+    color: #634e70 !important;
+    box-shadow: 0 4px 14px rgba(181,144,190,.18) !important;
+}
+
+/* CRITERIA */
+.criteria-heading h3 {
+    color: #65516f !important;
+}
+
+.criteria-heading span {
+    color: #a091a5 !important;
+}
+
+.criterion-card {
+    background: #fffafd !important;
+    border-color: #efe2ef !important;
+}
+
+.criterion-top span {
+    color: #a786c4 !important;
+}
+
+/* RANKING CARDS */
+.rank-card {
+    background: rgba(255,255,255,.94) !important;
+    border-color: #efe2ef !important;
+    box-shadow: 0 8px 24px rgba(177,139,177,.09) !important;
+}
+
+.rank-heading h3 {
+    color: #594b63 !important;
+}
+
+.rank-heading p {
+    color: #9b8da1 !important;
+}
+
+/* FIRST PLACE */
+.rank-first {
+    border-left-color: #e8b66e !important;
+}
+
+.rank-first .rank-number,
+.rank-first .rank-marks {
+    background: #fff0df !important;
+    color: #b9833e !important;
+}
+
+/* SECOND PLACE */
+.rank-second {
+    border-left-color: #9bcfc1 !important;
+}
+
+.rank-second .rank-number,
+.rank-second .rank-marks {
+    background: #e3f5f0 !important;
+    color: #579c89 !important;
+}
+
+/* THIRD PLACE */
+.rank-third {
+    border-left-color: #b99bdc !important;
+}
+
+.rank-third .rank-number,
+.rank-third .rank-marks {
+    background: #f0e8fa !important;
+    color: #9071b5 !important;
+}
+
+/* TOTAL MARKS */
+.total-card {
+    background: linear-gradient(
+        115deg,
+        #f9e8f2,
+        #eee7fa,
+        #e4f6f2
+    ) !important;
+
+    border: 1px solid #eaddec !important;
+}
+
+.total-card span,
+.total-value,
+.total-value strong {
+    color: #9273ac !important;
+}
+
+.total-card p,
+.total-value small {
+    color: #95879b !important;
+}
+
+/* SCORE PREVIEW */
+.score-preview {
+    background: linear-gradient(
+        110deg,
+        #f8e6f1,
+        #eee5fa,
+        #e3f5f2
+    ) !important;
+
+    border-color: #eaddec !important;
+}
+
+.score-preview span {
+    color: #a27eb8 !important;
+}
+
+.score-preview h2 {
+    color: #594b63 !important;
+}
+
+/* BUTTONS */
+.submit-button {
+    background: linear-gradient(
+        110deg,
+        #edc3dc,
+        #d7c5f0,
+        #bfe9e3
+    ) !important;
+
+    color: #594866 !important;
+    box-shadow: 0 8px 22px rgba(185,145,190,.2) !important;
+}
+
+.submit-button:hover {
+    filter: brightness(.98);
+}
+
+.cancel-button {
+    background: #fff7fc !important;
+    color: #927a99 !important;
+    border: 1px solid #eaddea !important;
+}
+
+/* MANUAL INFO */
+.manual-info {
+    color: #79aaa0 !important;
+}
+
+/* FOOTER */
+.page-footer {
+    border-color: #efdfed !important;
+}
+
+.page-footer h3 {
+    color: #65516f !important;
+}
+
+.page-footer h3 span {
+    color: #bd87ad !important;
+}
+
+.page-footer p,
+.page-footer small {
+    color: #a18fa5 !important;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-navigation {
+    background: rgba(255,255,255,.94) !important;
+    border-color: #efdfed !important;
+    box-shadow: 0 -5px 25px rgba(177,139,177,.08) !important;
+}
+
+.nav-item,
+.nav-item span,
+.nav-item small {
+    color: #a18fa5 !important;
+}
+
+.nav-item.active,
+.nav-item.active span,
+.nav-item.active small {
+    color: #bd80aa !important;
+}
+
+/* RESPONSIVE POLISH */
+@media (max-width: 500px) {
+    .competition-card,
+    .form-section,
+    .rank-card {
+        border-radius: 17px;
+    }
+
+    .submit-button {
+        border-radius: 14px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   QUEST 2027 - PASTEL HEADER & FOOTER
+   Soft Pink | Lavender | Peach | White | Cyan
+========================================== */
+
+/* TOP HEADER */
+.top-header {
+    background: linear-gradient(
+        110deg,
+        #F8DDEB 0%,
+        #E9DDF8 45%,
+        #DDF4F1 100%
+    ) !important;
+
+    border: 1px solid rgba(220, 190, 220, 0.45) !important;
+    box-shadow: 0 8px 25px rgba(190, 150, 190, 0.12) !important;
+}
+
+/* Header logo */
+.top-header .brand-logo {
+    background: linear-gradient(
+        135deg,
+        #F4C8DE,
+        #DCCCF4
+    ) !important;
+
+    color: #68536E !important;
+}
+
+/* Header title */
+.top-header .brand-info h1,
+.top-header .brand-info h2,
+.top-header .brand-info p,
+.top-header .brand-info span {
+    color: #68536E !important;
+}
+
+/* Judge portal label */
+.top-header .judge-badge {
+    background: rgba(255, 255, 255, 0.55) !important;
+    color: #80688D !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Header status indicator */
+.top-header .judge-badge::before {
+    background: #A5DCD3 !important;
+}
+
+/* BOTTOM NAVIGATION CONTAINER */
+.bottom-navigation {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid #F0DDEA !important;
+
+    box-shadow:
+        0 8px 30px rgba(190, 150, 190, 0.16) !important;
+
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+/* Navigation links and buttons */
+.bottom-navigation a,
+.bottom-navigation button,
+.bottom-navigation .nav-item {
+    background: transparent !important;
+    color: #81718C !important;
+    border: none !important;
+}
+
+/* Navigation icons */
+.bottom-navigation a i,
+.bottom-navigation button i,
+.bottom-navigation .nav-item i,
+.bottom-navigation svg {
+    color: #A58DBB !important;
+    stroke: #A58DBB !important;
+}
+
+/* Active navigation item */
+.bottom-navigation .active,
+.bottom-navigation a.active,
+.bottom-navigation button.active,
+.bottom-navigation .nav-item.active {
+    background: linear-gradient(
+        135deg,
+        #F7DCEB,
+        #E5D9F6,
+        #DDF3F0
+    ) !important;
+
+    color: #66516F !important;
+    border-radius: 12px !important;
+}
+
+/* Active navigation icon */
+.bottom-navigation .active i,
+.bottom-navigation a.active i,
+.bottom-navigation button.active i,
+.bottom-navigation .active svg {
+    color: #80658F !important;
+    stroke: #80658F !important;
+}
+
+/* Navigation labels */
+.bottom-navigation span,
+.bottom-navigation small {
+    color: inherit !important;
+}
+
+/* Hover effect */
+.bottom-navigation a:hover,
+.bottom-navigation button:hover,
+.bottom-navigation .nav-item:hover {
+    background: #FFF0F6 !important;
+    color: #80658F !important;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    .top-header {
+        background: linear-gradient(
+            110deg,
+            #F8DDEB,
+            #E9DDF8,
+            #DDF4F1
+        ) !important;
+    }
+
+    .bottom-navigation {
+        background: rgba(255, 255, 255, 0.97) !important;
+    }
+}
+
+/* ==========================================
+   QUEST 2027 - PASTEL FOOTER FIX
+========================================== */
+
+.page-footer {
+    background: linear-gradient(
+        110deg,
+        #F8DDEB 0%,
+        #E9DDF8 50%,
+        #DDF4F1 100%
+    ) !important;
+
+    border: 1px solid #F0DDEA !important;
+    box-shadow: 0 8px 25px rgba(190, 150, 190, 0.12) !important;
+}
+
+/* Footer text */
+.page-footer h1,
+.page-footer h2,
+.page-footer h3,
+.page-footer p,
+.page-footer span,
+.page-footer small {
+    color: #68536E !important;
+}
+
+/* Footer tagline */
+.page-footer .footer-tagline,
+.page-footer .footer-subtitle {
+    color: #88738F !important;
+}
+
+/* Remove any old blue overlays */
+.page-footer::before,
+.page-footer::after {
+    background: transparent !important;
+}
+
+/* ==========================================
+   SUBMITTED STUDENT RESULTS
+   QUEST 2027 Pastel Theme
+========================================== */
+
+.submitted-results-section {
+    width: 100%;
+    margin: 25px 0;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #F0DDEA;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(190, 150, 190, 0.10);
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    margin: 8px 0;
+    color: #594B63;
+    font-family: "Manrope", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.results-heading p {
+    color: #95879B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.results-trophy {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #F8DDEB, #E9DDF8);
+    font-size: 25px;
+}
+
+.results-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #FBE5EF, #EAE1F8, #DDF4F1);
+    color: #68536E;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.results-count strong {
+    font-size: 22px;
+    color: #80658F;
+}
+
+.results-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #F0E5EF;
+    border-radius: 14px;
+}
+
+.submitted-results-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.submitted-results-table th {
+    padding: 16px 14px;
+    text-align: left;
+    background: linear-gradient(110deg, #F8DDEB, #E9DDF8, #DDF4F1);
+    color: #68536E;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.submitted-results-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #F2EAF1;
+    color: #65596B;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.submitted-results-table tbody tr:hover {
+    background: #FFF8FC;
+}
+
+.submitted-results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.submitted-results-table .marks-scored {
+    color: #8465A0;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.submitted-results-table .empty-results {
+    padding: 30px 15px;
+    text-align: center;
+    color: #A394A7;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+
+    .submitted-results-section {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .results-heading h2 {
+        font-size: 18px;
+    }
+
+    .results-heading p {
+        font-size: 12px;
+    }
+
+    .results-trophy {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+}

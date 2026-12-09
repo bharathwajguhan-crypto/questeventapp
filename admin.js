@@ -1,14 +1,17 @@
 
 /* ==========================================
-   QUEST 2026 - ADMIN JAVASCRIPT
+   QUEST 2027 - ADMIN JAVASCRIPT
    ADMIN ACCESS ONLY
+   EVENT + SUB-EVENT ORGANIZATION
+   HIGHEST MARKS FIRST
+   NO DUPLICATE GROUP HEADING ROWS
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ======================================
-    // 1. ADMIN AUTHENTICATION
-    // ======================================
+    /* ======================================
+       1. ADMIN AUTHENTICATION
+    ====================================== */
 
     const authenticated =
         sessionStorage.getItem("questAuthenticated");
@@ -30,19 +33,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // ======================================
-    // 2. ADMIN INFORMATION
-    // ======================================
 
-    const adminName = document.getElementById("adminName");
+    /* ======================================
+       2. ADMIN INFORMATION
+    ====================================== */
+
+    const adminName =
+        document.getElementById("adminName");
 
     if (adminName) {
         adminName.textContent = username || "Admin";
     }
 
-    // ======================================
-    // 3. EVENT STATISTICS
-    // ======================================
+
+    /* ======================================
+       3. EVENT STATISTICS
+    ====================================== */
 
     const events = [
         "English Literature",
@@ -56,219 +62,371 @@ document.addEventListener("DOMContentLoaded", () => {
         "Photons"
     ];
 
-    const totalEvents = document.getElementById("totalEvents");
+    const totalEvents =
+        document.getElementById("totalEvents");
 
     if (totalEvents) {
         totalEvents.textContent =
             String(events.length).padStart(2, "0");
     }
 
-    // ======================================
-    // 4. GET SAVED MARK RECORDS
-    // ======================================
+
+    /* ======================================
+       4. GET ALL SAVED MARK RECORDS
+    ====================================== */
 
     function getMarkRecords() {
 
         try {
 
-            const savedRecords =
-                JSON.parse(localStorage.getItem("questMarks") || "[]");
+            const savedRecords = JSON.parse(
+                localStorage.getItem("questMarks") || "[]"
+            );
 
-            return Array.isArray(savedRecords) ? savedRecords : [];
+            return Array.isArray(savedRecords)
+                ? savedRecords
+                : [];
 
         } catch (error) {
 
-            console.error("Error reading mark records:", error);
+            console.error("Error reading records:", error);
             return [];
 
         }
     }
 
-    // ======================================
-    // 5. SAFE TABLE CELL CREATION
-    // ======================================
 
-    function createCell(value) {
+    /* ======================================
+       5. SAFE TABLE CELL CREATION
+    ====================================== */
+
+    function createCell(value, className = "") {
 
         const cell = document.createElement("td");
 
         cell.textContent =
-            value === undefined || value === null || value === ""
+            value === undefined ||
+            value === null ||
+            value === ""
                 ? "-"
                 : String(value);
+
+        if (className) {
+            cell.className = className;
+        }
 
         return cell;
     }
 
-  
-// ======================================
-// 6. DISPLAY AND DELETE MARK RECORDS
-// ======================================
 
-function loadMarkRecords() {
+    /* ======================================
+       6. DELETE BUTTON
+    ====================================== */
 
-    const records = getMarkRecords();
+    function createDeleteButton(record, originalIndex) {
 
-    const totalMarks =
-        document.getElementById("totalMarks");
+        const button = document.createElement("button");
 
-    const tableBody =
-        document.getElementById("marksTableBody");
+        button.type = "button";
+        button.className = "delete-record-btn";
+        button.title = "Delete this record";
 
-    if (totalMarks) {
-        totalMarks.textContent =
-            String(records.length).padStart(2, "0");
-    }
+        button.setAttribute(
+            "aria-label",
+            "Delete this mark record"
+        );
 
-    if (!tableBody) return;
-
-    tableBody.replaceChildren();
-
-    if (records.length === 0) {
-
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 6;
-        cell.className = "empty";
-        cell.textContent = "No marks have been submitted yet.";
-
-        row.appendChild(cell);
-        tableBody.appendChild(row);
-
-        return;
-    }
-
-    // Latest submitted record first
-    records.slice().reverse().forEach((record, displayIndex) => {
-
-        const row = document.createElement("tr");
-
-        const participant =
-            record.participantName || "-";
-
-        const school =
-            record.schoolName || "-";
-
-        const event =
-            record.eventName || "-";
-
-        const judge =
-            record.judgeName || "-";
-
-        const score =
-            Number(record.finalScore);
-
-        const marks =
-            Number.isFinite(score)
-                ? `${score.toFixed(1)} / 100`
-                : "-";
-
-        // Existing record columns
-        row.appendChild(createCell(participant));
-        row.appendChild(createCell(school));
-        row.appendChild(createCell(event));
-        row.appendChild(createCell(judge));
-        row.appendChild(createCell(marks));
-
-        // ACTION COLUMN
-        const actionCell = document.createElement("td");
-        actionCell.className = "record-action-cell";
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.type = "button";
-        deleteButton.className = "delete-record-btn";
-        deleteButton.innerHTML = `
-            <svg viewBox="0 0 24 24"
-                 width="16"
-                 height="16"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-                <path d="M3 6h18"></path>
-                <path d="M8 6V4h8v2"></path>
+        button.innerHTML = `
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6l-1 14H6L5 6"></path>
-                <path d="M10 11v5"></path>
-                <path d="M14 11v5"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4h6v2"></path>
             </svg>
         `;
 
-        deleteButton.title = "Delete this mark record";
-        deleteButton.setAttribute(
-            "aria-label",
-            `Delete mark record for ${participant}`
-        );
-
-        // Preserve the original index because records
-        // are displayed in reverse order.
-        const originalIndex =
-            records.length - 1 - displayIndex;
-
-        deleteButton.addEventListener("click", () => {
+        button.addEventListener("click", () => {
 
             const confirmDelete = confirm(
-                `Are you sure you want to delete the mark record for ${participant}?`
+                `Delete this mark record?\n\n` +
+                `Student: ${record.participantName || "-"}\n` +
+                `School: ${record.schoolName || "-"}\n` +
+                `Event: ${record.eventName || "-"}\n` +
+                `Sub-event: ${record.subEventName || "-"}`
             );
 
             if (!confirmDelete) return;
 
-            // Retrieve the latest saved records
             const latestRecords = getMarkRecords();
 
-            if (originalIndex >= latestRecords.length) {
+            let deleteIndex = -1;
+
+            // Find the record using its unique ID.
+            if (record.id !== undefined && record.id !== null) {
+
+                deleteIndex = latestRecords.findIndex(item =>
+                    String(item.id) === String(record.id)
+                );
+
+            } else {
+
+                // Fallback for older records without an ID.
+                const candidate = latestRecords[originalIndex];
+
+                if (
+                    candidate &&
+                    candidate.participantName === record.participantName &&
+                    candidate.schoolName === record.schoolName &&
+                    candidate.eventName === record.eventName &&
+                    candidate.subEventName === record.subEventName &&
+                    candidate.finalScore === record.finalScore
+                ) {
+                    deleteIndex = originalIndex;
+                }
+            }
+
+            if (deleteIndex === -1) {
+
+                alert("Record not found. Please refresh the page.");
+
                 loadMarkRecords();
                 return;
             }
 
-            // Remove only the selected record
-            latestRecords.splice(originalIndex, 1);
+            // Delete only the selected student's record.
+            latestRecords.splice(deleteIndex, 1);
 
-            // Save updated records
-            localStorage.setItem(
-                "questMarks",
-                JSON.stringify(latestRecords)
-            );
+            try {
 
-            // Refresh table and total marks
-            loadMarkRecords();
+                localStorage.setItem(
+                    "questMarks",
+                    JSON.stringify(latestRecords)
+                );
 
-            console.log(
-                `Deleted mark record for ${participant}`
+                loadMarkRecords();
+
+                alert("Mark record deleted successfully.");
+
+            } catch (error) {
+
+                console.error("Delete error:", error);
+                alert("Unable to delete this record.");
+
+            }
+
+        });
+
+        const cell = document.createElement("td");
+
+        cell.className = "record-action-cell";
+        cell.appendChild(button);
+
+        return cell;
+    }
+
+
+    /* ======================================
+       7. CREATE STUDENT RECORD ROW
+    ====================================== */
+
+    function createStudentRow(record, originalIndex) {
+
+        const row = document.createElement("tr");
+
+        // Student name
+        row.appendChild(
+            createCell(record.participantName)
+        );
+
+        // School name
+        row.appendChild(
+            createCell(record.schoolName)
+        );
+
+        // Event name
+        row.appendChild(
+            createCell(record.eventName)
+        );
+
+        // Sub-event name
+        row.appendChild(
+            createCell(record.subEventName)
+        );
+
+        // Marks
+        const score = Number(record.finalScore);
+
+        const maximumMarks =
+            record.scoringMethod === "top-three-ranking"
+                ? 30
+                : 100;
+
+        const marksText = Number.isFinite(score)
+            ? `${score} / ${maximumMarks}`
+            : "-";
+
+        row.appendChild(
+            createCell(marksText, "marks-cell")
+        );
+
+        // Delete button
+        row.appendChild(
+            createDeleteButton(record, originalIndex)
+        );
+
+        return row;
+    }
+
+
+    /* ======================================
+       8. SORT RECORDS
+       EVENT → SUB-EVENT → HIGHEST MARKS
+    ====================================== */
+
+    function sortMarkRecords(records) {
+
+        return records
+            .map((record, originalIndex) => ({
+                record,
+                originalIndex
+            }))
+            .sort((a, b) => {
+
+                const recordA = a.record;
+                const recordB = b.record;
+
+                // First: sort by event name.
+                const eventComparison =
+                    String(recordA.eventName || "")
+                        .localeCompare(
+                            String(recordB.eventName || ""),
+                            undefined,
+                            { sensitivity: "base" }
+                        );
+
+                if (eventComparison !== 0) {
+                    return eventComparison;
+                }
+
+                // Second: sort by sub-event name.
+                const subEventComparison =
+                    String(recordA.subEventName || "")
+                        .localeCompare(
+                            String(recordB.subEventName || ""),
+                            undefined,
+                            { sensitivity: "base" }
+                        );
+
+                if (subEventComparison !== 0) {
+                    return subEventComparison;
+                }
+
+                // Third: highest marks first.
+                const marksA =
+                    Number(recordA.finalScore) || 0;
+
+                const marksB =
+                    Number(recordB.finalScore) || 0;
+
+                return marksB - marksA;
+
+            });
+    }
+
+
+    /* ======================================
+       9. DISPLAY ALL MARK RECORDS
+       NO EXTRA EVENT / SUB-EVENT HEADINGS
+    ====================================== */
+
+    function loadMarkRecords() {
+
+        const records = getMarkRecords();
+
+        const totalMarks =
+            document.getElementById("totalMarks");
+
+        const tableBody =
+            document.getElementById("marksTableBody");
+
+
+        // Update total student records.
+        if (totalMarks) {
+
+            totalMarks.textContent =
+                String(records.length).padStart(2, "0");
+
+        }
+
+        if (!tableBody) return;
+
+        // Clear old table rows.
+        tableBody.replaceChildren();
+
+
+        // Empty table message.
+        if (records.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.className = "empty";
+
+            cell.textContent =
+                "No marks have been submitted yet.";
+
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+
+            return;
+        }
+
+
+        // Sort by event, sub-event and marks.
+        const sortedRecords =
+            sortMarkRecords(records);
+
+
+        // Display all records directly.
+        sortedRecords.forEach(({ record, originalIndex }) => {
+
+            tableBody.appendChild(
+                createStudentRow(record, originalIndex)
             );
 
         });
 
-        actionCell.appendChild(deleteButton);
-        row.appendChild(actionCell);
-
-        tableBody.appendChild(row);
-
-    });
-}
+    }
 
 
-    // ======================================
-    // 7. JUDGE STATISTICS
-    // ======================================
+    /* ======================================
+       10. JUDGE STATISTICS
+    ====================================== */
 
     function updateJudgeStatistics() {
 
-        // Current prototype has one configured judge account.
         const totalJudges =
             document.getElementById("totalJudges");
 
         if (totalJudges) {
             totalJudges.textContent = "01";
         }
+
     }
 
-    // ======================================
-    // 8. LOGOUT
-    // ======================================
+
+    /* ======================================
+       11. LOGOUT
+    ====================================== */
 
     const logoutButton =
         document.getElementById("logoutButton");
@@ -282,19 +440,20 @@ function loadMarkRecords() {
 
             if (confirmLogout) {
 
-                // Clear login session only.
-                // Do not clear localStorage because marks are stored there.
                 sessionStorage.clear();
 
                 window.location.replace("login.html");
+
             }
 
         });
+
     }
 
-    // ======================================
-    // 9. LIVE UPDATE FROM OTHER TABS
-    // ======================================
+
+    /* ======================================
+       12. LIVE UPDATE FROM OTHER TABS
+    ====================================== */
 
     window.addEventListener("storage", event => {
 
@@ -305,81 +464,61 @@ function loadMarkRecords() {
     });
 
 
-    // ======================================
-    // PREMIUM FLOATING PETAL ANIMATION
-    // QUEST 2027 ADMIN PORTAL
-    // ======================================
+    /* ======================================
+       13. FLOATING PETAL ANIMATION
+    ====================================== */
 
     function initializeFloatingPetals() {
 
-        // Prevent duplicate petal layers
         if (document.querySelector(".petal-layer")) {
             return;
         }
 
-        // Respect reduced-motion preference
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         );
 
-        if (reducedMotion.matches) {
-            return;
-        }
+        if (reducedMotion.matches) return;
 
-        // Create background petal layer
-        const petalLayer = document.createElement("div");
+        const petalLayer =
+            document.createElement("div");
 
         petalLayer.className = "petal-layer";
+
         petalLayer.setAttribute("aria-hidden", "true");
 
-        // Soft pastel petal colors
         const petalColors = [
-            "#ffc4dc",  // Soft pink
-            "#d9c5ff",  // Lavender
-            "#ffd5b8",  // Peach
-            "#ffffff",  // White
-            "#bdefff"   // Light cyan
+            "#ffc4dc",
+            "#d9c5ff",
+            "#ffd5b8",
+            "#ffffff",
+            "#bdefff"
         ];
 
-        // Responsive petal quantity
-        const isMobile = window.innerWidth <= 600;
+        const petalCount =
+            window.innerWidth <= 600 ? 22 : 40;
 
-        const petalCount = isMobile ? 22 : 40;
+        const fragment =
+            document.createDocumentFragment();
 
-        const fragment = document.createDocumentFragment();
-
-        // Generate petals
         for (let i = 0; i < petalCount; i++) {
 
-            const petal = document.createElement("span");
+            const petal =
+                document.createElement("span");
 
             petal.className = "floating-petal";
 
-            // Random size
             const size = Math.random() * 12 + 9;
-
-            // Random animation speed
             const duration = Math.random() * 16 + 15;
-
-            // Random horizontal position
             const left = Math.random() * 100;
-
-            // Random starting rotation
             const rotation = Math.random() * 360;
-
-            // Random horizontal movement
             const drift = Math.random() * 200 - 100;
-
-            // Random transparency
             const opacity = Math.random() * 0.35 + 0.35;
 
-            // Random pastel color
-            const color =
-                petalColors[
-                    Math.floor(Math.random() * petalColors.length)
-                ];
+            const color = petalColors[
+                Math.floor(Math.random() * petalColors.length)
+            ];
 
-            // Different starting animation times
             const delay = -(Math.random() * duration);
 
             petal.style.left = `${left}%`;
@@ -420,29 +559,28 @@ function loadMarkRecords() {
             );
 
             fragment.appendChild(petal);
+
         }
 
         petalLayer.appendChild(fragment);
 
-        // Place behind dashboard content
         document.body.prepend(petalLayer);
 
-        console.log("QUEST 2027 Premium Petals Initialized");
     }
 
 
- 
-    // ======================================
-    // 10. INITIALIZE ADMIN PORTAL
-    // ======================================
+    /* ======================================
+       14. INITIALIZE ADMIN PORTAL
+    ====================================== */
 
-    // Start premium floating petal animation
     initializeFloatingPetals();
 
-    // Load admin data
     loadMarkRecords();
+
     updateJudgeStatistics();
 
-    console.log("QUEST 2027 Admin Portal Loaded Successfully");
+    console.log(
+        "QUEST 2027 Admin Portal Loaded Successfully"
+    );
 
-}); // CLOSE DOMContentLoaded EVENT LISTENER
+});

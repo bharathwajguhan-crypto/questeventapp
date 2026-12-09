@@ -1295,3 +1295,175 @@ button, button *, .button, .button *, .button-primary *,
 
 }
 };
+
+
+
+/* ==========================================
+   ADMIN MARK RECORD TABLE
+========================================== */
+
+.rank-cell {
+    font-weight: 800;
+    color: #8874e5;
+    white-space: nowrap;
+}
+
+.marks-cell {
+    font-weight: 800;
+    color: #279b83;
+    white-space: nowrap;
+}
+
+/* Read-only table */
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.table-wrapper table {
+    min-width: 950px;
+    width: 100%;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 15px 17px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.table-wrapper tbody tr {
+    transition: background .25s ease;
+}
+
+.table-wrapper tbody tr:hover {
+    background: rgba(168, 149, 255, .07);
+}
+
+
+/* =====================================
+   DELETE RECORD BUTTON
+===================================== */
+
+.record-action-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.delete-record-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.delete-record-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+}
+
+.delete-record-btn svg {
+    width: 17px;
+    height: 17px;
+}
+/* ==========================================
+   MARK RECORD DELETE BUTTON
+========================================== */
+
+.record-action-cell {
+    text-align: center;
+    vertical-align: middle;
+    min-width: 85px;
+}
+
+.delete-record-btn {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.delete-record-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+}
+
+.delete-record-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ==========================================
+   EVENT AND SUB-EVENT GROUP HEADINGS
+========================================== */
+
+.event-group-row td {
+    background: linear-gradient(
+        100deg,
+        #f5c9de,
+        #dfd1f5,
+        #cff0ed
+    ) !important;
+
+    color: #594b63 !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 17px 20px !important;
+    border-top: 2px solid #ead9ec;
+}
+
+.subevent-group-row td {
+    background: #fff0f6 !important;
+    color: #87658d !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    padding: 14px 20px !important;
+    border-bottom: 1px solid #f0dfed;
+}
+
+#marksTableBody tr:not(.event-group-row):not(.subevent-group-row) td {
+    background: rgba(255, 255, 255, .9);
+    padding: 16px 20px;
+}
+
+#marksTableBody tr:not(.event-group-row):not(.subevent-group-row):hover td {
+    background: #fff5fa;
+}
+
+.marks-cell {
+    color: #399b8e !important;
+    font-weight: 800;
+}

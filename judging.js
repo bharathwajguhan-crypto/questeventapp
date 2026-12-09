@@ -1,40 +1,47 @@
 
-/* =========================================
-   QUEST 2026 - JUDGING SYSTEM
-   File: judging.js
-========================================= */
+/* ==========================================
+   QUEST 2027 - JUDGING SYSTEM
+   TOP THREE STUDENT RANKING
+========================================== */
 
-// =========================================
-// 1. AUTHENTICATION AND ROLE PROTECTION
-// =========================================
+
+/* ==========================================
+   1. AUTHENTICATION AND ROLE PROTECTION
+========================================== */
 
 const isAuthenticated =
     sessionStorage.getItem("questAuthenticated") === "true";
 
-const userRole = sessionStorage.getItem("questUserRole");
+const userRole =
+    sessionStorage.getItem("questUserRole");
 
 if (!isAuthenticated || userRole !== "judge") {
 
-    if (userRole === "admin" && isAuthenticated) {
+    if (isAuthenticated && userRole === "admin") {
         window.location.replace("admin.html");
     } else {
         window.location.replace("login.html");
     }
+
 }
 
 
-// =========================================
-// 2. RETRIEVE SELECTED COMPETITION
-// =========================================
+/* ==========================================
+   2. RETRIEVE SELECTED COMPETITION
+========================================== */
 
 let selectedSubEvent = null;
 
 try {
+
     selectedSubEvent = JSON.parse(
         sessionStorage.getItem("questSelectedSubEvent")
     );
+
 } catch (error) {
+
     selectedSubEvent = null;
+
 }
 
 if (
@@ -43,13 +50,15 @@ if (
     !selectedSubEvent.level ||
     !selectedSubEvent.subEventName
 ) {
+
     window.location.replace("dashboard.html");
+
 }
 
 
-// =========================================
-// 3. DOM ELEMENTS
-// =========================================
+/* ==========================================
+   3. DOM ELEMENTS
+========================================== */
 
 const competitionName =
     document.getElementById("competitionName");
@@ -63,41 +72,8 @@ const eventName =
 const levelName =
     document.getElementById("levelName");
 
-const judgeName =
-    document.getElementById("judgeName");
-
-const judgeId =
-    document.getElementById("judgeId");
-
-const schoolName =
-    document.getElementById("schoolName");
-
-const participantName =
-    document.getElementById("participantName");
-
-const participantId =
-    document.getElementById("participantId");
-
-const criteriaPanel =
-    document.getElementById("criteriaPanel");
-
-const manualPanel =
-    document.getElementById("manualPanel");
-
-const criteriaList =
-    document.getElementById("criteriaList");
-
-const criteriaTotal =
-    document.getElementById("criteriaTotal");
-
-const manualMarks =
-    document.getElementById("manualMarks");
-
 const remarks =
     document.getElementById("remarks");
-
-const finalScore =
-    document.getElementById("finalScore");
 
 const submitMarks =
     document.getElementById("submitMarks");
@@ -105,515 +81,695 @@ const submitMarks =
 const backButton =
     document.getElementById("backButton");
 
-const methodButtons =
-    document.querySelectorAll("[data-method]");
 
+/* ==========================================
+   4. TOP THREE STUDENT CONFIGURATION
+========================================== */
 
-// =========================================
-// 4. DISPLAY COMPETITION DETAILS
-// =========================================
+const rankingDetails = [
 
-if (competitionName) {
-    competitionName.textContent =
-        selectedSubEvent.subEventName;
-}
-
-if (competitionIcon) {
-    competitionIcon.textContent =
-        selectedSubEvent.subEventIcon || "🏆";
-}
-
-if (eventName) {
-    eventName.textContent =
-        selectedSubEvent.eventName;
-}
-
-if (levelName) {
-    levelName.textContent =
-        `Level ${selectedSubEvent.level}`;
-}
-
-
-// =========================================
-// 5. DISPLAY JUDGE DETAILS
-// =========================================
-
-const loggedInJudge =
-    sessionStorage.getItem("questUsername") || "Judge";
-
-if (judgeName) {
-    judgeName.value = loggedInJudge;
-}
-
-// Use the logged-in judge username as a prototype ID.
-// Replace this with a real judge ID from your backend later.
-if (judgeId) {
-    judgeId.value = loggedInJudge.toUpperCase();
-}
-
-
-// =========================================
-// 6. SCORING METHOD
-// =========================================
-
-let currentMethod = "criteria";
-
-function setScoringMethod(method) {
-
-    if (method !== "criteria" && method !== "manual") {
-        return;
-    }
-
-    currentMethod = method;
-
-    methodButtons.forEach(button => {
-
-        const isActive =
-            button.dataset.method === method;
-
-        button.classList.toggle("active", isActive);
-
-        button.setAttribute(
-            "aria-pressed",
-            String(isActive)
-        );
-    });
-
-    if (criteriaPanel) {
-        criteriaPanel.style.display =
-            method === "criteria" ? "block" : "none";
-    }
-
-    if (manualPanel) {
-        manualPanel.style.display =
-            method === "manual" ? "block" : "none";
-    }
-
-    calculateScore();
-}
-
-methodButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-        setScoringMethod(button.dataset.method);
-    });
-
-});
-
-
-// =========================================
-// 7. CRITERIA CONFIGURATION
-// =========================================
-
-// Default criteria total = 100.
-// You can change the criteria names and maximum
-// marks according to the competition rules.
-
-const criteria = [
     {
-        name: "Content / Performance",
-        maxMarks: 40
+        rank: 1,
+        rankName: "First Place",
+        marks: 30,
+        studentInput: "student1Name",
+        schoolInput: "school1Name"
     },
+
     {
-        name: "Creativity",
-        maxMarks: 20
+        rank: 2,
+        rankName: "Second Place",
+        marks: 20,
+        studentInput: "student2Name",
+        schoolInput: "school2Name"
     },
+
     {
-        name: "Presentation",
-        maxMarks: 20
-    },
-    {
-        name: "Overall Impact",
-        maxMarks: 20
+        rank: 3,
+        rankName: "Third Place",
+        marks: 10,
+        studentInput: "student3Name",
+        schoolInput: "school3Name"
     }
+
 ];
 
 
-// =========================================
-// 8. GENERATE CRITERIA INPUTS
-// =========================================
+/* ==========================================
+   5. DISPLAY COMPETITION DETAILS
+========================================== */
 
-function renderCriteria() {
+if (competitionName) {
 
-    if (!criteriaList) return;
+    competitionName.textContent =
+        selectedSubEvent.subEventName;
 
-    criteriaList.innerHTML = "";
+}
 
-    criteria.forEach((item, index) => {
+if (competitionIcon) {
 
-        const wrapper = document.createElement("div");
+    competitionIcon.textContent =
+        selectedSubEvent.subEventIcon || "🏆";
 
-        wrapper.className = "criteria-item";
+}
 
-        const label = document.createElement("label");
+if (eventName) {
 
-        label.textContent =
-            `${item.name} (Maximum ${item.maxMarks})`;
+    eventName.textContent =
+        selectedSubEvent.eventName || "Event";
 
-        label.htmlFor = `criterion-${index}`;
+}
 
-        const input = document.createElement("input");
+if (levelName) {
 
-        input.type = "number";
-        input.id = `criterion-${index}`;
-        input.className = "criterion-input";
-        input.min = "0";
-        input.max = String(item.maxMarks);
-        input.step = "0.5";
-        input.placeholder = `Enter marks out of ${item.maxMarks}`;
+    levelName.textContent =
+        `Level ${selectedSubEvent.level}`;
 
-        input.addEventListener("input", calculateScore);
+}
 
-        wrapper.appendChild(label);
-        wrapper.appendChild(input);
 
-        criteriaList.appendChild(wrapper);
+/* ==========================================
+   6. GET STUDENT AND SCHOOL DETAILS
+========================================== */
+
+function getStudentEntries() {
+
+    return rankingDetails.map(item => {
+
+        const studentInput =
+            document.getElementById(item.studentInput);
+
+        const schoolInput =
+            document.getElementById(item.schoolInput);
+
+        return {
+
+            rank: item.rank,
+
+            rankName: item.rankName,
+
+            marks: item.marks,
+
+            participantName:
+                studentInput?.value.trim() || "",
+
+            schoolName:
+                schoolInput?.value.trim() || ""
+
+        };
+
     });
 
 }
 
 
-// =========================================
-// 9. CALCULATE FINAL SCORE
-// =========================================
+/* ==========================================
+   7. VALIDATE TOP THREE STUDENTS
+========================================== */
 
-function calculateScore() {
+function validateStudentEntries() {
 
-    let total = 0;
+    const students = getStudentEntries();
 
-    if (currentMethod === "criteria") {
+    for (let i = 0; i < students.length; i++) {
 
-        const inputs = document.querySelectorAll(
-            ".criterion-input"
-        );
+        const student = students[i];
 
-        inputs.forEach(input => {
-
-            const value = Number(input.value);
-
-            if (
-                input.value !== "" &&
-                Number.isFinite(value) &&
-                value >= 0 &&
-                value <= Number(input.max)
-            ) {
-                total += value;
-            }
-
-        });
-
-        if (criteriaTotal) {
-            criteriaTotal.textContent =
-                `${total.toFixed(1)} / 100`;
-        }
-
-    } else {
-
-        total = Number(manualMarks?.value || 0);
-
-        if (!Number.isFinite(total)) {
-            total = 0;
-        }
-    }
-
-    if (finalScore) {
-        finalScore.value = total.toFixed(1);
-    }
-
-    return total;
-}
-
-
-// =========================================
-// 10. MANUAL MARK INPUT
-// =========================================
-
-if (manualMarks) {
-
-    manualMarks.addEventListener("input", () => {
-
-        const value = Number(manualMarks.value);
-
-        if (
-            manualMarks.value !== "" &&
-            (!Number.isFinite(value) || value < 0 || value > 100)
-        ) {
-            manualMarks.setCustomValidity(
-                "Marks must be between 0 and 100."
+        const studentInput =
+            document.getElementById(
+                rankingDetails[i].studentInput
             );
-        } else {
-            manualMarks.setCustomValidity("");
+
+        const schoolInput =
+            document.getElementById(
+                rankingDetails[i].schoolInput
+            );
+
+        if (!student.participantName) {
+
+            alert(
+                `Please enter the student name for ${student.rankName}.`
+            );
+
+            studentInput?.focus();
+
+            return false;
+
         }
 
-        calculateScore();
-    });
+        if (!student.schoolName) {
 
-}
+            alert(
+                `Please enter the school name for ${student.rankName}.`
+            );
 
+            schoolInput?.focus();
 
-// =========================================
-// 11. VALIDATE PARTICIPANT DETAILS
-// =========================================
+            return false;
 
-function validateParticipant() {
+        }
 
-    const name = participantName?.value.trim();
-    const id = participantId?.value.trim();
-    const school = schoolName?.value;
-
-    if (!judgeName?.value.trim()) {
-        alert("Please enter the judge name.");
-        judgeName?.focus();
-        return false;
     }
 
-    if (!judgeId?.value.trim()) {
-        alert("Please enter the judge ID.");
-        judgeId?.focus();
-        return false;
-    }
 
-    if (!school) {
-        alert("Please select a school.");
-        schoolName?.focus();
-        return false;
-    }
+    // Prevent the same student from appearing more than once.
 
-    if (!name) {
-        alert("Please enter the participant name.");
-        participantName?.focus();
-        return false;
-    }
+    const uniqueStudents = new Set();
 
-    if (!id) {
-        alert("Please enter the participant ID.");
-        participantId?.focus();
-        return false;
+    for (const student of students) {
+
+        const uniqueKey =
+            `${student.participantName.toLowerCase()}|${student.schoolName.toLowerCase()}`;
+
+        if (uniqueStudents.has(uniqueKey)) {
+
+            alert(
+                "The same student from the same school cannot be entered more than once."
+            );
+
+            return false;
+
+        }
+
+        uniqueStudents.add(uniqueKey);
+
     }
 
     return true;
+
 }
 
 
-// =========================================
-// 12. VALIDATE MARKS
-// =========================================
-
-function validateMarks() {
-
-    if (currentMethod === "criteria") {
-
-        const inputs = document.querySelectorAll(
-            ".criterion-input"
-        );
-
-        for (const input of inputs) {
-
-            if (input.value.trim() === "") {
-                alert("Please enter marks for every criterion.");
-                input.focus();
-                return false;
-            }
-
-            const value = Number(input.value);
-            const max = Number(input.max);
-
-            if (
-                !Number.isFinite(value) ||
-                value < 0 ||
-                value > max
-            ) {
-                alert(`Enter a valid mark between 0 and ${max}.`);
-                input.focus();
-                return false;
-            }
-        }
-
-    } else {
-
-        if (!manualMarks || manualMarks.value.trim() === "") {
-            alert("Please enter the manual marks.");
-            manualMarks?.focus();
-            return false;
-        }
-
-        const value = Number(manualMarks.value);
-
-        if (
-            !Number.isFinite(value) ||
-            value < 0 ||
-            value > 100
-        ) {
-            alert("Manual marks must be between 0 and 100.");
-            manualMarks?.focus();
-            return false;
-        }
-    }
-
-    return true;
-}
-
-
-// =========================================
-// 13. LOAD PREVIOUS SUBMISSIONS
-// =========================================
+/* ==========================================
+   8. LOAD EXISTING MARK RECORDS
+========================================== */
 
 function getSavedMarks() {
 
     try {
-        return JSON.parse(
-            localStorage.getItem("questMarks") || "[]"
-        );
+
+        const savedData =
+            JSON.parse(localStorage.getItem("questMarks") || "[]");
+
+        return Array.isArray(savedData) ? savedData : [];
+
     } catch (error) {
+
+        console.error(
+            "Unable to load saved marks:",
+            error
+        );
+
         return [];
+
     }
 
 }
 
 
-// =========================================
-// 14. SUBMIT MARKS
-// =========================================
+/* ==========================================
+   CLEAR PREVIOUS RESULTS FOR THIS SUB-EVENT
+========================================== */
+
+function clearCurrentSubEventResults() {
+
+    const allMarks = getSavedMarks();
+
+    // Keep records belonging to other sub-events.
+    const remainingMarks = allMarks.filter(mark => {
+
+        return !(
+            String(mark.eventId) ===
+                String(selectedSubEvent.eventId) &&
+
+            String(mark.level) ===
+                String(selectedSubEvent.level) &&
+
+            String(mark.subEventName) ===
+                String(selectedSubEvent.subEventName)
+        );
+
+    });
+
+    // Save remaining records.
+    localStorage.setItem(
+        "questMarks",
+        JSON.stringify(remainingMarks)
+    );
+
+}
+
+
+
+/* ==========================================
+   9. CHECK DUPLICATE SUBMISSIONS
+========================================== */
+
+function checkDuplicateStudents(students, existingMarks) {
+
+    for (const student of students) {
+
+        const duplicate = existingMarks.some(mark => {
+
+            return (
+
+                String(mark.participantName || "").toLowerCase() ===
+                    student.participantName.toLowerCase() &&
+
+                String(mark.schoolName || "").toLowerCase() ===
+                    student.schoolName.toLowerCase() &&
+
+                String(mark.eventId) ===
+                    String(selectedSubEvent.eventId) &&
+
+                String(mark.level) ===
+                    String(selectedSubEvent.level) &&
+
+                mark.subEventName ===
+                    selectedSubEvent.subEventName
+
+            );
+
+        });
+
+        if (duplicate) {
+
+            alert(
+                `${student.participantName} from ${student.schoolName} already has a mark record for this sub-event.`
+            );
+
+            return false;
+
+        }
+
+    }
+
+    return true;
+
+}
+
+
+/* ==========================================
+   10. DISPLAY SUBMITTED STUDENT RESULTS
+   HIGHEST MARKS FIRST
+========================================== */
+
+function renderSubmittedResults() {
+
+    const resultsBody =
+        document.getElementById("submittedResultsBody");
+
+    const resultsCount =
+        document.getElementById("resultsCount");
+
+    if (!resultsBody || !resultsCount) return;
+
+
+    // Get all saved records.
+
+    const allMarks = getSavedMarks();
+
+
+    // Filter records for the currently selected sub-event.
+
+    const currentResults = allMarks.filter(mark => {
+
+        return (
+
+            String(mark.eventId) ===
+                String(selectedSubEvent.eventId) &&
+
+            String(mark.level) ===
+                String(selectedSubEvent.level) &&
+
+            mark.subEventName ===
+                selectedSubEvent.subEventName
+
+        );
+
+    });
+
+
+    // Sort by highest marks first.
+
+    currentResults.sort((a, b) => {
+
+        const marksA = Number(a.finalScore) || 0;
+
+        const marksB = Number(b.finalScore) || 0;
+
+        if (marksB !== marksA) {
+
+            return marksB - marksA;
+
+        }
+
+        return (
+            (Number(a.rank) || 999) -
+            (Number(b.rank) || 999)
+        );
+
+    });
+
+
+    // Update total student count.
+
+    resultsCount.textContent =
+        currentResults.length;
+
+
+    // Clear existing table rows.
+
+    resultsBody.innerHTML = "";
+
+
+    // Display empty message if there are no records.
+
+    if (currentResults.length === 0) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+
+        cell.className = "empty-results";
+
+        cell.textContent =
+            "No student results submitted yet.";
+
+        row.appendChild(cell);
+
+        resultsBody.appendChild(row);
+
+        return;
+
+    }
+
+
+    // Display sorted student records.
+
+    currentResults.forEach((student, index) => {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+
+        const schoolCell = document.createElement("td");
+
+        const subEventCell = document.createElement("td");
+
+        const marksCell = document.createElement("td");
+
+
+        nameCell.textContent =
+            `${index + 1}. ${student.participantName || "N/A"}`;
+
+        schoolCell.textContent =
+            student.schoolName || "N/A";
+
+        subEventCell.textContent =
+            student.subEventName || "N/A";
+
+        marksCell.textContent =
+            `${Number(student.finalScore) || 0} / 30`;
+
+        marksCell.className = "marks-scored";
+
+
+        row.appendChild(nameCell);
+
+        row.appendChild(schoolCell);
+
+        row.appendChild(subEventCell);
+
+        row.appendChild(marksCell);
+
+
+        resultsBody.appendChild(row);
+
+    });
+
+}
+
+
+/* ==========================================
+   11. SUBMIT TOP THREE MARKS
+========================================== */
 
 function saveMarks() {
 
     // Check authorization again before saving.
+
     if (
         sessionStorage.getItem("questAuthenticated") !== "true" ||
         sessionStorage.getItem("questUserRole") !== "judge"
     ) {
+
         alert("You are not authorized to submit marks.");
+
         window.location.replace("login.html");
+
         return;
+
     }
 
-    if (!validateParticipant()) return;
 
-    if (!validateMarks()) return;
+    // Validate student entries only.
+    // Judge name and ID are no longer required.
 
-    const total = calculateScore();
+    if (!validateStudentEntries()) {
 
-    if (!Number.isFinite(total) || total < 0 || total > 100) {
-        alert("Please enter valid marks between 0 and 100.");
         return;
+
     }
 
-    const participant = participantId.value.trim();
 
-    const school = schoolName.value;
+    // Collect student entries.
+
+    const students = getStudentEntries();
+
+
+    // Load previous records.
 
     const existingMarks = getSavedMarks();
 
-    // Prevent duplicate submissions for the same
-    // participant, school and sub-event.
-    const duplicate = existingMarks.some(mark =>
-        mark.participantId.toLowerCase() === participant.toLowerCase() &&
-        mark.schoolName === school &&
-        mark.eventId === selectedSubEvent.eventId &&
-        mark.level === selectedSubEvent.level &&
-        mark.subEventName === selectedSubEvent.subEventName
-    );
 
-    if (duplicate) {
-        alert(
-            "Marks have already been submitted for this participant and competition."
-        );
+    // Prevent duplicate records.
+
+    if (!checkDuplicateStudents(students, existingMarks)) {
+
         return;
-    }
-
-    // Collect individual criterion marks.
-    const criterionMarks = {};
-
-    if (currentMethod === "criteria") {
-
-        document.querySelectorAll(
-            ".criterion-input"
-        ).forEach((input, index) => {
-
-            criterionMarks[criteria[index].name] =
-                Number(input.value);
-
-        });
 
     }
 
-    const markRecord = {
 
-        id: Date.now(),
+    // Create one submission ID for all three records.
 
-        eventId: selectedSubEvent.eventId,
-        eventName: selectedSubEvent.eventName,
+    const submissionId =
+        `QUEST-${Date.now()}`;
 
-        level: selectedSubEvent.level,
+    const submittedAt =
+        new Date().toISOString();
 
-        subEventName: selectedSubEvent.subEventName,
 
-        judgeName: judgeName.value.trim(),
-        judgeId: judgeId.value.trim(),
+    // Create three separate student records.
 
-        schoolName: school,
+    const newRecords = students.map(student => {
 
-        participantName: participantName.value.trim(),
-        participantId: participant,
+        return {
 
-        scoringMethod: currentMethod,
+            id: `${submissionId}-${student.rank}`,
 
-        criterionMarks: criterionMarks,
+            submissionId: submissionId,
 
-        manualMarks:
-            currentMethod === "manual"
-                ? Number(manualMarks.value)
-                : null,
+            eventId: selectedSubEvent.eventId,
 
-        finalScore: total,
+            eventName:
+                selectedSubEvent.eventName || "Event",
 
-        remarks: remarks?.value.trim() || "",
+            level: selectedSubEvent.level,
 
-        submittedAt: new Date().toISOString()
-    };
+            subEventName:
+                selectedSubEvent.subEventName,
 
-    // Save to local browser storage.
-    // Replace with backend API for multi-device use.
-    existingMarks.push(markRecord);
+            subEventIcon:
+                selectedSubEvent.subEventIcon || "🏆",
 
-    localStorage.setItem(
-        "questMarks",
-        JSON.stringify(existingMarks)
-    );
 
-    alert("Marks submitted successfully!");
+            // Judge details are not collected.
 
-    // Clear participant-specific inputs.
-    if (participantName) participantName.value = "";
-    if (participantId) participantId.value = "";
-    if (remarks) remarks.value = "";
-    if (manualMarks) manualMarks.value = "";
+            judgeName: "",
 
-    document.querySelectorAll(
-        ".criterion-input"
-    ).forEach(input => {
-        input.value = "";
+            judgeId: "",
+
+
+            // Student details.
+
+            participantName:
+                student.participantName,
+
+            participantId: "",
+
+            schoolName:
+                student.schoolName,
+
+
+            // Ranking details.
+
+            rank:
+                student.rank,
+
+            rankName:
+                student.rankName,
+
+            scoringMethod:
+                "top-three-ranking",
+
+
+            // Fixed marks according to position.
+
+            finalScore:
+                student.marks,
+
+            manualMarks:
+                student.marks,
+
+            criterionMarks: {
+
+                rank: student.rankName,
+
+                position: student.rank,
+
+                awardedMarks: student.marks
+
+            },
+
+
+            remarks:
+                remarks?.value.trim() || "",
+
+            submittedAt:
+                submittedAt
+
+        };
+
     });
 
-    calculateScore();
+
+    // Save all three records together.
+
+    const updatedMarks = [
+
+        ...existingMarks,
+
+        ...newRecords
+
+    ];
+
+
+    try {
+
+        localStorage.setItem(
+
+            "questMarks",
+
+            JSON.stringify(updatedMarks)
+
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save mark records:",
+            error
+        );
+
+        alert(
+            "Unable to save the marks. Please check your browser storage."
+        );
+
+        return;
+
+    }
+
+
+    // Refresh results immediately after successful submission.
+
+    renderSubmittedResults();
+
+
+    // Show success message.
+
+    alert(
+
+        "Top three students submitted successfully!\n\n" +
+
+        "1st Place: 30 Marks\n" +
+
+        "2nd Place: 20 Marks\n" +
+
+        "3rd Place: 10 Marks\n\n" +
+
+        "All three records have been saved."
+
+    );
+
+
+    // Clear student inputs for another submission.
+
+    rankingDetails.forEach(item => {
+
+        const studentInput =
+            document.getElementById(item.studentInput);
+
+        const schoolInput =
+            document.getElementById(item.schoolInput);
+
+
+        if (studentInput) {
+
+            studentInput.value = "";
+
+        }
+
+        if (schoolInput) {
+
+            schoolInput.value = "";
+
+        }
+
+    });
+
+
+    // Clear remarks if available.
+
+    if (remarks) {
+
+        remarks.value = "";
+
+    }
 
 }
 
 
-// =========================================
-// 15. SUBMIT BUTTON
-// =========================================
+/* ==========================================
+   12. SUBMIT BUTTON
+========================================== */
 
 if (submitMarks) {
 
-    submitMarks.addEventListener("click", saveMarks);
+    submitMarks.addEventListener(
+        "click",
+        saveMarks
+    );
 
 }
 
 
-// =========================================
-// 16. BACK BUTTON
-// =========================================
+/* ==========================================
+   13. BACK BUTTON
+========================================== */
 
 if (backButton) {
 
@@ -623,8 +779,11 @@ if (backButton) {
             sessionStorage.getItem("questAuthenticated") !== "true" ||
             sessionStorage.getItem("questUserRole") !== "judge"
         ) {
+
             window.location.replace("login.html");
+
             return;
+
         }
 
         window.location.href = "subevents.html";
@@ -634,10 +793,13 @@ if (backButton) {
 }
 
 
-// =========================================
-// 17. INITIALIZE JUDGING PAGE
-// =========================================
 
-renderCriteria();
+/* ==========================================
+   15. RESET RESULTS WHEN PAGE OPENS
+========================================== */
 
-setScoringMethod("criteria");
+// Delete previous records for the selected sub-event.
+clearCurrentSubEventResults();
+
+// Display an empty results table.
+renderSubmittedResults();

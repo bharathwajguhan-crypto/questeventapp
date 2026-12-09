@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#08090c">
+    <meta name="theme-color" content="#f7f5ff">
 
     <title>QUEST 2027 | Judging Portal</title>
 
@@ -24,7 +24,6 @@
         <div class="glow glow-one"></div>
         <div class="glow glow-two"></div>
     </div>
-
 
     <main class="judging-container">
 
@@ -62,7 +61,8 @@
             <h1>Judging <span>&</span><br>Mark Entry</h1>
 
             <p>
-                Evaluate participants and submit competition scores.
+                Select and award marks to the top three students
+                representing their schools.
             </p>
 
         </section>
@@ -104,241 +104,237 @@
 
         </section>
 
+        <!-- TOP THREE STUDENT RANKING -->
 
-        <!-- JUDGE INFORMATION -->
-
-        <section class="form-section">
-
-            <div class="section-title">
-                <span class="title-icon">♙</span>
-
-                <div>
-                    <h2>Judge Information</h2>
-                    <p>Authorized judge details</p>
-                </div>
-            </div>
-
-            <div class="input-group">
-
-                <label for="judgeName">Judge Name</label>
-
-                <input
-                    type="text"
-                    id="judgeName"
-                    placeholder="Enter judge name"
-                    required
-                >
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="judgeId">Judge ID</label>
-
-                <input
-                    type="text"
-                    id="judgeId"
-                    placeholder="Enter judge ID"
-                    required
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- SCHOOL INFORMATION -->
-
-        <section class="form-section">
+        <section class="form-section ranking-section">
 
             <div class="section-title">
 
-                <span class="title-icon">🏫</span>
+                <span class="title-icon">🏆</span>
 
                 <div>
-                    <h2>School Information</h2>
-                    <p>Select the participating school</p>
-                </div>
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="schoolName">Participating School</label>
-
-                <select id="schoolName" required>
-
-                    <option value="">Select School</option>
-
-                    <option value="School 1">School 1</option>
-                    <option value="School 2">School 2</option>
-                    <option value="School 3">School 3</option>
-
-                </select>
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="participantName">
-                    Participant / Team Name
-                </label>
-
-                <input
-                    type="text"
-                    id="participantName"
-                    placeholder="Enter participant or team name"
-                    required
-                >
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="participantId">
-                    Participant ID (Optional)
-                </label>
-
-                <input
-                    type="text"
-                    id="participantId"
-                    placeholder="Enter participant ID"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- SCORING SECTION -->
-
-        <section class="form-section scoring-section">
-
-            <div class="section-title">
-
-                <span class="title-icon">✦</span>
-
-                <div>
-                    <h2>Scoring Panel</h2>
-                    <p>Choose your marking method</p>
+                    <h2>Top 3 Student Ranking</h2>
+                    <p>Enter the students in their final ranking order</p>
                 </div>
 
             </div>
 
 
-            <!-- SCORING METHOD -->
+            <!-- FIRST PLACE -->
 
-            <div class="scoring-toggle">
+            <div class="rank-card rank-first">
 
-                <button
-                    type="button"
-                    class="method-button active"
-                    data-method="criteria"
-                >
-                    Criteria Based
-                </button>
+                <div class="rank-header">
 
-                <button
-                    type="button"
-                    class="method-button"
-                    data-method="manual"
-                >
-                    Manual Marks
-                </button>
+                    <div class="rank-heading">
+                        <span class="rank-number">01</span>
 
-            </div>
-
-
-            <!-- CRITERIA SCORING -->
-
-            <div id="criteriaPanel">
-
-                <div class="criteria-heading">
-
-                    <h3>Evaluation Criteria</h3>
-
-                    <span>Enter marks for each criterion</span>
-
-                </div>
-
-                <div id="criteriaList"></div>
-
-                <div class="total-card">
-
-                    <div>
-                        <span>TOTAL SCORE</span>
-                        <p>Automatically calculated</p>
+                        <div>
+                            <h3>First Place</h3>
+                            <p>Top Performing Student</p>
+                        </div>
                     </div>
 
-                    <div class="total-value">
-                        <strong id="criteriaTotal">0</strong>
-                        <small>/ 100</small>
+                    <div class="rank-marks">
+                        <strong>30</strong>
+                        <small>MARKS</small>
                     </div>
 
                 </div>
-
-            </div>
-
-
-            <!-- MANUAL SCORING -->
-
-            <div id="manualPanel" hidden>
 
                 <div class="input-group">
 
-                    <label for="manualMarks">
-                        Enter Total Marks
-                    </label>
+                    <label for="student1Name">Student Name</label>
 
                     <input
-                        type="number"
-                        id="manualMarks"
-                        min="0"
-                        max="100"
-                        step="0.5"
-                        placeholder="Enter marks out of 100"
+                        type="text"
+                        id="student1Name"
+                        placeholder="Enter first place student name"
+                        required
                     >
 
                 </div>
 
-                <div class="manual-info">
-                    Maximum permitted marks: 100
+               <div class="input-group">
+    <label for="school1Name">School Name</label>
+
+    <select id="school1Name" required>
+        <option value="" disabled selected>Select School</option>
+        <option value="Thiagarajar New">Thiagarajar New school</option>
+        <option value="Velammal Vidyalaya">Velammal Vidyalaya school</option>
+        <option value="Velammal Global">Velammal Global school</option>
+        <option value="TVS">TVS school</option>
+        <option value="SBOA">SBOA school</option>
+    </select>
+</div>
+            </div>
+
+
+            <!-- SECOND PLACE -->
+
+            <div class="rank-card rank-second">
+
+                <div class="rank-header">
+
+                    <div class="rank-heading">
+                        <span class="rank-number">02</span>
+
+                        <div>
+                            <h3>Second Place</h3>
+                            <p>Second Top Performing Student</p>
+                        </div>
+                    </div>
+
+                    <div class="rank-marks">
+                        <strong>20</strong>
+                        <small>MARKS</small>
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="student2Name">Student Name</label>
+
+                    <input
+                        type="text"
+                        id="student2Name"
+                        placeholder="Enter second place student name"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+    <label for="school2Name">School Name</label>
+
+    <select id="school2Name" required>
+        <option value="" disabled selected>Select School</option>
+        <option value="Thiagarajar New">Thiagarajar New school</option>
+        <option value="Velammal Vidyalaya">Velammal Vidyalaya school</option>
+        <option value="Velammal Global">Velammal Global school</option>
+        <option value="TVS">TVS school</option>
+        <option value="SBOA">SBOA school</option>
+    </select>
+</div>
+
+            </div>
+
+
+            <!-- THIRD PLACE -->
+
+            <div class="rank-card rank-third">
+
+                <div class="rank-header">
+
+                    <div class="rank-heading">
+                        <span class="rank-number">03</span>
+
+                        <div>
+                            <h3>Third Place</h3>
+                            <p>Third Top Performing Student</p>
+                        </div>
+                    </div>
+
+                    <div class="rank-marks">
+                        <strong>10</strong>
+                        <small>MARKS</small>
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="student3Name">Student Name</label>
+
+                    <input
+                        type="text"
+                        id="student3Name"
+                        placeholder="Enter third place student name"
+                        required
+                    >
+
+                </div>
+<div class="input-group">
+    <label for="school3Name">School Name</label>
+
+    <select id="school3Name" required>
+        <option value="" disabled selected>Select School</option>
+        <option value="Thiagarajar New">Thiagarajar New school</option>
+        <option value="Velammal Vidyalaya">Velammal Vidyalaya school</option>
+        <option value="Velammal Global">Velammal Global school</option>
+        <option value="TVS">TVS school</option>
+        <option value="SBOA">SBOA school</option>
+    </select>
+</div>
+
+            </div>
+
+
+            <!-- TOTAL MARKS -->
+
+            <div class="total-card">
+
+                <div>
+                    <span>TOTAL MARKS AWARDED</span>
+                    <p>Fixed marks for all three positions</p>
+                </div>
+
+                <div class="total-value">
+                    <strong>60</strong>
+                    <small>/ 60</small>
                 </div>
 
             </div>
 
 
-            <!-- REMARKS -->
+       
+<!-- SUBMITTED STUDENT RESULTS -->
 
-            <div class="input-group remarks-group">
+<section class="submitted-results-section">
 
-                <label for="remarks">
-                    Judge Remarks (Optional)
-                </label>
+    <div class="results-heading">
+        <div>
+            <span class="section-label">OFFICIAL SUBMISSIONS</span>
+            <h2>Submitted Student Results</h2>
+            <p>Students arranged according to the highest marks scored.</p>
+        </div>
 
-                <textarea
-                    id="remarks"
-                    rows="4"
-                    placeholder="Enter your comments about the performance..."
-                ></textarea>
+        <div class="results-trophy">🏆</div>
+    </div>
 
-            </div>
+    <div class="results-count">
+        <span>Total Students Submitted</span>
+        <strong id="resultsCount">0</strong>
+    </div>
 
-        </section>
+    <div class="results-table-wrapper">
 
+        <table class="submitted-results-table">
 
-        <!-- SCORE PREVIEW -->
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>School Name</th>
+                    <th>Sub-Event Name</th>
+                    <th>Mark Scored</th>
+                </tr>
+            </thead>
 
-        <section class="score-preview">
+            <tbody id="submittedResultsBody">
+                <tr>
+                    <td colspan="4" class="empty-results">
+                        No student results submitted yet.
+                    </td>
+                </tr>
+            </tbody>
 
-            <div>
-                <span>FINAL SCORE</span>
-                <h2 id="finalScore">0 / 100</h2>
-            </div>
+        </table>
 
-            <div class="score-icon">🏆</div>
+    </div>
 
-        </section>
+</section>
+
 
 
         <!-- SUBMIT -->
@@ -385,15 +381,6 @@
             <small>Events</small>
         </a>
 
-        <a href="results.html" class="nav-item">
-            <span>▤</span>
-            <small>Results</small>
-        </a>
-
-        <a href="profile.html" class="nav-item">
-            <span>♙</span>
-            <small>Profile</small>
-        </a>
 
     </nav>
 
