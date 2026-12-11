@@ -1154,6 +1154,7 @@ tbody tr:hover {
     .floating-petal {
         animation: none !important;
     }
+}
 
 /* QUEST 2027 Royal Blue + White visual theme */
 :root {
@@ -1294,7 +1295,6 @@ button, button *, .button, .button *, .button-primary *,
     color: #FFFFFF !important;
 
 }
-};
 
 
 
@@ -1467,3 +1467,75 @@ button, button *, .button, .button *, .button-primary *,
     color: #399b8e !important;
     font-weight: 800;
 }
+
+/* Match the login page's pastel palette without changing admin layout. */
+:root {
+    --bg: #fbf3fc;
+    --surface: #ffffff;
+    --surface-light: #f9eafa;
+    --primary: #bd83d9;
+    --secondary: #e89acb;
+    --muted: #95849e;
+    --heading: #513b5e;
+    --border: #eee0f0;
+}
+html, body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(235, 197, 249, .65), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(255, 205, 220, .55), transparent 35%),
+        linear-gradient(135deg, #f8eafd, #fff3ef, #eaf8fc, #f4eaff) !important;
+    color: #594966 !important;
+}
+.background-effects, .glow, body::before, body::after {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.header, .footer {
+    background: rgba(255, 255, 255, .84) !important;
+    border-color: #eee0f0 !important;
+    color: #594966 !important;
+}
+.header *, .footer * { color: #594966 !important; }
+.brand-info h2, .welcome h1, .section-heading h2,
+.stat-info h2, .footer h3 { color: #513b5e !important; }
+.brand-info h2 span, .welcome h1 span, .label,
+.section-heading .label, .footer h3 span { color: #a05dbd !important; }
+.brand-info p, .welcome p, .section-description, .stat-info p,
+.footer small, .footer p { color: #8c7b96 !important; }
+.section, .stats > *, .table-wrapper, .stat-card {
+    background: rgba(255, 255, 255, .9) !important;
+    border-color: #eee0f0 !important;
+    color: #594966 !important;
+    box-shadow: 0 4px 14px rgba(171, 119, 190, .10) !important;
+}
+.admin-badge, .access-status {
+    background: linear-gradient(120deg, #f5e7fb, #fce5ef) !important;
+    border-color: #eee0f0 !important;
+    color: #895b9d !important;
+}
+.status-dot { background: #bd83d9 !important; }
+.logo, .stat-icon {
+    background: linear-gradient(135deg, #c99be8, #f0b5d7, #ffd9c5) !important;
+    color: #594466 !important;
+    box-shadow: 0 5px 16px rgba(190, 135, 200, .16) !important;
+}
+.logout {
+    background: linear-gradient(105deg, #b78ad9, #e59bc8, #f3c4a9, #a9dfe1) !important;
+    border-color: rgba(255, 255, 255, .65) !important;
+    color: #ffffff !important;
+}
+.logout * { color: #ffffff !important; }
+table, th, td { border-color: #eee0f0 !important; }
+th, .event-group-row td {
+    background: linear-gradient(120deg, #f5e7fb, #fce5ef) !important;
+    color: #513b5e !important;
+}
+.subevent-group-row td { background: #fff9fd !important; color: #815c98 !important; }
+#marksTableBody tr:not(.event-group-row):not(.subevent-group-row) td {
+    background: rgba(255, 255, 255, .9) !important;
+    color: #594966 !important;
+}
+#marksTableBody tr:not(.event-group-row):not(.subevent-group-row):hover td {
+    background: #fff5fa !important;
+}
+.marks-cell { color: #895b9d !important; }

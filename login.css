@@ -70,12 +70,11 @@ a {
     overflow: hidden;
     pointer-events: none;
 
-    background-image:
-        linear-gradient(
-            rgba(255, 255, 255, 0.04),
-            rgba(255, 255, 255, 0.04)
-        ),
-        url("assets/images/quest-floral-bg.webp");
+    background-image: linear-gradient(
+        135deg,
+        rgba(219, 234, 254, 0.85),
+        rgba(239, 246, 255, 0.96)
+    );
 
     background-size: cover;
     background-position: center;

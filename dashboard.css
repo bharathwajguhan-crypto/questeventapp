@@ -1992,6 +1992,7 @@ body {
     .background-effects::after {
         animation: none !important;
     }
+}
 
 
 /* QUEST 2027 Royal Blue + White visual theme */
@@ -2128,4 +2129,87 @@ button, button *, .button, .button *, .button-primary *,
 .bottom-navigation .nav-item:not(.active) * {
     color: #1E3A8A !important;
 }
-};
+
+/* Match the login page's pastel palette without changing dashboard layout. */
+:root {
+    --bg: #fbf3fc;
+    --surface: #ffffff;
+    --surface-light: #f9eafa;
+    --primary: #bd83d9;
+    --secondary: #e89acb;
+    --white: #ffffff;
+    --muted: #95849e;
+    --heading: #513b5e;
+    --border: #eee0f0;
+    --card: #ffffff;
+    --card-hover: #f9eafa;
+    --glass: rgba(255, 255, 255, .84);
+}
+
+html, body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(235, 197, 249, .65), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(255, 205, 220, .55), transparent 35%),
+        linear-gradient(135deg, #f8eafd, #fff3ef, #eaf8fc, #f4eaff) !important;
+    color: #594966 !important;
+}
+
+.background-effects, .glow, body::before, body::after {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.top-header, .dashboard-footer, .bottom-navigation {
+    background: rgba(255, 255, 255, .84) !important;
+    border-color: #eee0f0 !important;
+    color: #594966 !important;
+}
+.top-header *, .dashboard-footer *, .bottom-navigation * {
+    color: #594966 !important;
+}
+.brand-info h2, .section-heading h2, .welcome-section h1,
+.stat-card h2, .event-card-content h3 {
+    color: #513b5e !important;
+}
+.brand-info h2 span, .section-heading .section-label, .search-icon,
+.event-count, .footer-logo span {
+    color: #a05dbd !important;
+}
+.header-label, .brand-info p, .welcome-section p, .section-heading p,
+.stat-card p, .dashboard-footer small, .dashboard-footer p {
+    color: #8c7b96 !important;
+}
+.user-avatar, .role-symbol, .stat-icon, .event-image-icon {
+    background: linear-gradient(135deg, #f1dcfb, #fce0ed, #ffe7d8) !important;
+    color: #a65fba !important;
+}
+.logout-button, .nav-item.active, .event-count {
+    background: linear-gradient(105deg, #b78ad9, #e59bc8, #f3c4a9, #a9dfe1) !important;
+    background-size: 250% 250% !important;
+    border-color: rgba(255, 255, 255, .65) !important;
+    color: #ffffff !important;
+}
+.logout-button *, .nav-item.active *, .event-count * {
+    color: #ffffff !important;
+}
+.nav-item:not(.active) {
+    background: linear-gradient(120deg, #f5e7fb, #fce5ef) !important;
+    border-color: #eee0f0 !important;
+    color: #895b9d !important;
+}
+.nav-item:not(.active) * { color: #895b9d !important; }
+.search-box, .search-box input, .event-card-content,
+.stat-card, .welcome-section, .events-section, .event-card {
+    background: #ffffff !important;
+    border-color: #eee0f0 !important;
+}
+.search-box input, .search-box input::placeholder { color: #8c7b96 !important; }
+.event-tag {
+    background: #f9eafa !important;
+    border-color: #eee0f0 !important;
+    color: #815c98 !important;
+}
+.event-arrow {
+    background: linear-gradient(120deg, #f5e7fb, #fce5ef) !important;
+    color: #895b9d !important;
+}

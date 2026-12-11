@@ -1400,9 +1400,6 @@ a {
     }
 }
 
-<<<<<<< HEAD
-
-
 /* ==========================================
    QUEST 2027 - LIGHT PASTEL THEME
    Matching QUEST 2027 Levels Page
@@ -1961,8 +1958,8 @@ body {
         animation: none !important;
         will-change: auto;
     }
+}
 
-=======
 /* QUEST 2027 Royal Blue + White visual theme */
 :root {
     --bg: #EFF6FF;
@@ -2100,5 +2097,105 @@ button, button *, .button, .button *, .button-primary *,
 .bottom-navigation .nav-item.active,
 .bottom-navigation .nav-item.active * {
     color: #FFFFFF !important;
->>>>>>> bc230ad0508efbb1d8e7e70f14dfd7cb7719e769
 }
+
+
+/* Match the login page's pastel palette without changing page layout. */
+:root {
+    --bg: #fbf3fc;
+    --surface: #ffffff;
+    --surface-light: #f9eafa;
+    --primary: #bd83d9;
+    --secondary: #e89acb;
+    --white: #ffffff;
+    --muted: #95849e;
+    --heading: #513b5e;
+    --border: #eee0f0;
+    --card: #ffffff;
+    --card-hover: #f9eafa;
+    --glass: rgba(255, 255, 255, .84);
+}
+html, body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(235, 197, 249, .65), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(255, 205, 220, .55), transparent 35%),
+        linear-gradient(135deg, #f8eafd, #fff3ef, #eaf8fc, #f4eaff) !important;
+    color: #594966 !important;
+}
+.background-effects, .glow, .visual-glow, .closing-orb,
+.ambient, body::before, body::after {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.site-header, .top-header, .header, .bottom-navigation,
+.preview-topbar, .site-footer, .page-footer, .footer, .preview-footer {
+    background: rgba(255, 255, 255, .84) !important;
+    border-color: #eee0f0 !important;
+    color: #594966 !important;
+}
+.site-header *, .top-header *, .header *, .bottom-navigation *,
+.preview-topbar *, .site-footer *, .page-footer *, .footer *, .preview-footer * {
+    color: #594966 !important;
+}
+[class*="card"], [class*="panel"], [class*="banner"],
+.form-section, .scoring-section, .level-section, .subevent-section,
+.records-section, .information-card, .score-preview, .total-card {
+    background: #ffffff !important;
+    border-color: #eee0f0 !important;
+    color: #594966 !important;
+    box-shadow: 0 4px 14px rgba(171, 119, 190, .10) !important;
+}
+h1, h2, h3, h4, .section-heading, .section-title, .page-heading,
+.instruction-heading, .criteria-heading, .brand-info {
+    color: #513b5e !important;
+}
+small, .muted, .secondary, .description, .section-description,
+.table-note, .copyright, .header-label, .brand-info p {
+    color: #8c7b96 !important;
+}
+a, .brand-info h2 span, .gradient-text, .section-heading span,
+.section-title span, .input-icon, .management-icon, .stat-icon {
+    color: #a05dbd !important;
+}
+.gradient-text { background: none !important; -webkit-text-fill-color: #a05dbd !important; }
+button, .button, .button-primary, .header-action, .submit-button,
+.logout-button, .logout, .back-button, .cancel-button,
+.nav-item.active, .method-button.active, .role-option.active {
+    background: linear-gradient(105deg, #b78ad9, #e59bc8, #f3c4a9, #a9dfe1) !important;
+    border-color: rgba(255, 255, 255, .65) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(190, 135, 200, .18) !important;
+}
+button *, .button *, .button-primary *, .header-action *, .submit-button *,
+.logout-button *, .logout *, .back-button *, .cancel-button *,
+.nav-item.active *, .method-button.active *, .role-option.active * {
+    color: #ffffff !important;
+}
+button:hover, .button:hover, .button-primary:hover, .submit-button:hover,
+.logout-button:hover, .logout:hover {
+    background-position: 100% 50% !important;
+}
+.nav-item:not(.active), .method-button, .role-option, .button-quiet,
+.floating-chip, .chip, .standard-badge, .event-id, .admin-badge {
+    background: linear-gradient(120deg, #f5e7fb, #fce5ef) !important;
+    border-color: #eee0f0 !important;
+    color: #895b9d !important;
+}
+.nav-item:not(.active) *, .method-button *, .role-option *, .button-quiet *,
+.floating-chip *, .chip *, .standard-badge *, .event-id *, .admin-badge * {
+    color: #895b9d !important;
+}
+input, select, textarea, .search-box, .input-wrapper {
+    background: rgba(255, 255, 255, .9) !important;
+    color: #594466 !important;
+    border-color: #eee0f0 !important;
+    box-shadow: none !important;
+}
+input::placeholder, textarea::placeholder { color: #ac9bb3 !important; }
+input:focus, select:focus, textarea:focus, .search-box:focus-within {
+    border-color: #d2a4e1 !important;
+    box-shadow: 0 0 0 3px rgba(189, 131, 217, .12) !important;
+}
+table, th, td { border-color: #eee0f0 !important; }
+th { background: #f5e7fb !important; color: #513b5e !important; }
+tr:nth-child(even) { background: #fff9fd !important; }
