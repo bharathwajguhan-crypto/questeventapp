@@ -23,7 +23,8 @@ export const levelDescriptions = {
 };
 
 export const schools = [
-  "Thiagarajar New", "Velammal Vidyalaya", "Velammal Global", "TVS", "SBOA"
+  "Thiagarajar New", "Velammal Vidyalaya", "Velammal Global", "TVS", "SBOA",
+  "St. Joseph's Girls Higher Secondary School"
 ];
 
 export const competitionData = {

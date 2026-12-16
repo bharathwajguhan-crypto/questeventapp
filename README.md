@@ -37,17 +37,23 @@ Open the local URL printed by Vite in your browser. To stop the development serv
 
 The HTML files are Vite entry pages. React page components and route handling are in `src/main.jsx`; event and school information is in `src/data.js`. Each page imports its existing stylesheet from the project root. Event artwork used by the app is in `public/images/`.
 
-## Demo behavior and data
+## Supabase setup
 
-This frontend currently uses browser storage as a temporary stand-in for a backend:
+The app uses a single `public.results` table for every event and sub-event. Apply [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor. It creates the table, unique placement key, Row Level Security policies, and Realtime publication entry.
 
-- Judge demo credentials are `judge` / `judge1234`.
-- Selecting Admin opens the admin dashboard directly.
-- Login session details are stored in `sessionStorage`.
-- Submitted scoring records are stored in `localStorage` under `questMarks` and remain in that browser until cleared.
-- Each first, second, and third place entry receives 30, 20, and 10 points respectively. The admin school totals are calculated from the records stored in that browser.
+The table stores one row per placement. Its unique key is `(event_id, level, subevent_id, position)`, so a judge can reopen a sub-event, edit the three placements, and submit again to update those rows instead of creating duplicates.
 
-There is no Supabase or other backend connection configured yet. Browser storage is not shared between devices or browsers and is not suitable for production authentication or authoritative scoring. The storage helpers are grouped in `src/services/browserStore.js` as a starting point for a future backend integration.
+Create a Supabase Auth user with this email and the judge password, then disable public user sign-ups in Supabase Auth settings:
+
+- Login username in the app: `judge`
+- Supabase Auth email: `judge@quest2027.app`
+- Password: `judge1234`
+
+The app checks the username in its login form and verifies the password with Supabase Auth. The admin button opens the admin dashboard without signing in. The results table allows anonymous reads for the public admin chart, but only the authenticated judge account can insert or edit results. Because the admin dashboard is public, submitted student names, schools, and scores are publicly readable.
+
+For local development, copy `.env.example` to `.env.local` and enter your Supabase project URL and publishable key. The provided local `.env.local` is ignored by Git. For GitHub Pages, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as repository Actions variables and make them available to the build step; do not add a service-role key to the frontend.
+
+The judge page loads saved placements from Supabase and resubmission upserts those placements. The admin page reads the same table, sums each school's scores, and listens for Supabase Realtime changes to refresh the chart. Enable Realtime for `public.results` in Supabase if it was not enabled by the schema script.
 
 ## Production build and deployment
 
