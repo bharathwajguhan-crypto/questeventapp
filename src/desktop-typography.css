@@ -1,0 +1,136 @@
+/* Larger text for desktop and landscape tablet screens. Phone rules stay intact. */
+@media (min-width: 768px) {
+  .brand-info h2 { font-size: 19px !important; }
+  .brand-info p,
+  .brand-info small { font-size: 10px !important; }
+  .header-label,
+  .admin-badge,
+  .label,
+  .section-label,
+  .eyebrow { font-size: 11px !important; }
+
+  /* Landing page */
+  .hero-copy h1 { font-size: clamp(56px, 5.1vw, 72px) !important; }
+  .hero-description { font-size: 17px !important; line-height: 1.7 !important; }
+  .hero-actions .button { font-size: 15px !important; }
+  .hero-trust strong { font-size: 15px !important; }
+  .hero-trust small { font-size: 12px !important; }
+  .journey-section > .section-heading h2 { font-size: 42px !important; }
+  .journey-section > .section-heading p { font-size: 16px !important; }
+  .journey-card h3 { font-size: 19px !important; }
+  .journey-card p,
+  .journey-note p { font-size: 15px !important; line-height: 1.6 !important; }
+  .showcase-card h3 { font-size: 20px !important; }
+  .showcase-card p { font-size: 14px !important; }
+  .closing-content > p { font-size: 16px !important; }
+  .site-footer { font-size: 12px !important; }
+
+  /* Login */
+  .welcome-section h1 { font-size: 36px !important; }
+  .welcome-section p { font-size: 15px !important; }
+  .role-section > label,
+  .input-group > label { font-size: 14px !important; }
+  .role-option strong { font-size: 14px !important; }
+  .role-option small { font-size: 11px !important; }
+  .login-card input { font-size: 16px !important; }
+  .password-heading a { font-size: 13px !important; }
+  .remember-label,
+  .secure-label { font-size: 12px !important; }
+  .login-button { font-size: 16px !important; }
+  .login-footer p,
+  .login-footer .copyright { font-size: 11px !important; }
+
+  /* Dashboard */
+  .welcome-section h1 { font-size: 38px !important; }
+  .welcome-section > p { font-size: 15px !important; line-height: 1.7 !important; }
+  .stat-card h2 { font-size: 28px !important; }
+  .stat-card p { font-size: 14px !important; }
+  .section-heading h2 { font-size: 26px !important; }
+  .section-heading p { font-size: 14px !important; }
+  .event-card-content h3 { font-size: 18px !important; }
+  .event-card .event-tag { font-size: 11px !important; }
+  .event-card-action { font-size: 13px !important; }
+  .event-number,
+  .image-category { font-size: 10px !important; }
+  .search-box input { font-size: 16px !important; }
+  .search-shortcut { font-size: 11px !important; }
+
+  /* Level selection */
+  .levels-container .back-button { font-size: 14px !important; }
+  .levels-container .event-banner h1 { font-size: 32px !important; }
+  .levels-container .event-banner p { font-size: 15px !important; }
+  .level-section .section-heading h2 { font-size: 26px !important; }
+  .level-section .section-heading p { font-size: 14px !important; }
+  .level-card .level-letter { font-size: 36px !important; }
+  .level-card h3 { font-size: 22px !important; }
+  .level-card p { font-size: 15px !important; }
+  .level-category,
+  .level-status,
+  .level-bottom { font-size: 11px !important; }
+  .standards-table th,
+  .standards-table td { font-size: 14px !important; }
+  .instruction-heading h3 { font-size: 19px !important; }
+  .instruction-heading p,
+  .instruction-footer { font-size: 14px !important; }
+
+  /* Sub-event selection */
+  .subevents-container .back-button { font-size: 14px !important; }
+  .subevents-container .event-banner h1 { font-size: 32px !important; }
+  .subevents-container .event-banner p { font-size: 15px !important; }
+  .selected-level h3 { font-size: 20px !important; }
+  .selected-level-left > div > span,
+  .level-status { font-size: 11px !important; }
+  .subevent-section .section-heading h2 { font-size: 26px !important; }
+  .subevent-section .section-heading p { font-size: 14px !important; }
+  .subevent-content h3 { font-size: 20px !important; }
+  .subevent-content p { font-size: 14px !important; line-height: 1.6 !important; }
+  .subevent-number { font-size: 11px !important; }
+  .information-card p { font-size: 14px !important; }
+
+  /* Score entry */
+  .page-heading h1 { font-size: 44px !important; }
+  .page-heading p { font-size: 16px !important; }
+  .competition-card h2 { font-size: 24px !important; }
+  .competition-meta small { font-size: 12px !important; }
+  .competition-meta strong { font-size: 15px !important; }
+  .section-title h2 { font-size: 23px !important; }
+  .section-title p { font-size: 14px !important; }
+  .rank-heading h3 { font-size: 20px !important; }
+  .rank-heading p { font-size: 14px !important; }
+  .rank-marks strong { font-size: 32px !important; }
+  .rank-marks small { font-size: 11px !important; }
+  .judging-container .input-group label { font-size: 14px !important; }
+  .judging-container .input-group input,
+  .judging-container .input-group select { font-size: 16px !important; }
+  .total-card span,
+  .total-card p { font-size: 14px !important; }
+  .total-value strong { font-size: 32px !important; }
+  .results-heading h2 { font-size: 25px !important; }
+  .results-heading p { font-size: 14px !important; }
+  .results-count { font-size: 14px !important; }
+  .submitted-results-table th,
+  .submitted-results-table td { font-size: 14px !important; }
+  .submit-button,
+  .cancel-button { font-size: 16px !important; }
+
+  /* Admin dashboard */
+  .container > .welcome h1 { font-size: 40px !important; }
+  .container > .welcome > p { font-size: 16px !important; }
+  .stat-info h2 { font-size: 30px !important; }
+  .stat-info p { font-size: 14px !important; }
+  .container .section-heading h2 { font-size: 26px !important; }
+  .container .section-description { font-size: 14px !important; }
+  .container .table-wrapper th,
+  .container .table-wrapper td { font-size: 14px !important; }
+  .school-chart-label { font-size: 15px !important; }
+  .school-chart-label strong { font-size: 14px !important; }
+  .submitted-event-kicker { font-size: 11px !important; }
+  .submitted-event-header h3 { font-size: 19px !important; }
+  .submitted-event-header p { font-size: 14px !important; }
+  .submitted-event-total { font-size: 14px !important; }
+  .winner-position { font-size: 12px !important; }
+  .winner-details strong { font-size: 14px !important; }
+  .winner-details small { font-size: 12px !important; }
+  .winner-score { font-size: 13px !important; }
+  .submitted-event-footer { font-size: 11px !important; }
+}

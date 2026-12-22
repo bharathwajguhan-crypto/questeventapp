@@ -7,6 +7,7 @@ import levelsCss from "../levels.css?inline";
 import subeventsCss from "../subevents.css?inline";
 import judgingCss from "../judging.css?inline";
 import adminCss from "../admin.css?inline";
+import desktopTypographyCss from "./desktop-typography.css?inline";
 import { competitionData, eventLevels, events, levelDescriptions, schools } from "./data.js";
 import { endBrowserSession, startBrowserSession } from "./services/browserStore.js";
 import { fetchAllResults, fetchSubeventResults, signInJudge, subscribeToResults, supabase, upsertSubeventResults } from "./services/supabase.js";
@@ -35,7 +36,7 @@ function usePageStyle(page, title) {
       style.id = "quest-page-styles";
       document.head.appendChild(style);
     }
-    style.textContent = stylesByPage[page] || "";
+    style.textContent = `${stylesByPage[page] || ""}\n${desktopTypographyCss}`;
     return () => { document.body.removeAttribute("data-page"); };
   }, [page, title]);
 }
