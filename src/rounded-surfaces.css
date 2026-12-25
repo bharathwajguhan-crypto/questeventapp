@@ -11,6 +11,7 @@
 .event-banner, .selected-level, .standards-instruction,
 .information-card, .section, .school-chart-section, .submitted-events-section {
   border-radius: var(--radius-surface) !important;
+  box-sizing: border-box;
 }
 
 .event-card, .level-card, .subevent-card, .rank-card, .stat-card,
@@ -20,6 +21,43 @@
 }
 
 .event-card, .submitted-event-card, .journey-card, .showcase-card {
+  overflow: hidden;
+}
+
+.level-card, .subevent-card, .rank-card, .stat-card, .role-option,
+.total-card, .login-card, .closing-card, .dashboard-preview,
+.welcome-section, .events-section, .level-section, .subevent-section,
+.form-section, .submitted-results-section, .competition-card,
+.event-banner, .selected-level, .standards-instruction,
+.information-card, .section, .school-chart-section, .submitted-events-section {
+  overflow: hidden;
+}
+
+/* Keep text and controls clear of the rounded edges on every screen. */
+body[data-page="dashboard"] .welcome-section,
+body[data-page="dashboard"] .events-section,
+body[data-page="levels"] .level-section,
+body[data-page="subevents"] .subevent-section,
+body[data-page="judging"] .form-section,
+body[data-page="judging"] .submitted-results-section,
+body[data-page="admin"] .section,
+.competition-card, .event-banner, .standards-instruction,
+.information-card, .selected-level {
+  padding-inline: clamp(18px, 2.4vw, 32px) !important;
+}
+
+body[data-page="dashboard"] .welcome-section,
+body[data-page="dashboard"] .events-section,
+body[data-page="levels"] .level-section,
+body[data-page="subevents"] .subevent-section,
+body[data-page="judging"] .form-section,
+body[data-page="judging"] .submitted-results-section,
+body[data-page="admin"] .section {
+  padding-block: clamp(20px, 2.4vw, 30px) !important;
+}
+
+.bottom-navigation {
+  padding: 6px !important;
   overflow: hidden;
 }
 
