@@ -29,7 +29,7 @@ export const schools = [
 export const competitionData = {
   1: {
     A: [
-      { name: "KUTTY STORY", icon: "📖", description: "Showcase storytelling skills and imagination." }
+      { name: "SELLING CIRCUS", icon: "🎪", description: "Promote a product through a creative presentation." }
     ],
     B: [
       { name: "PERSONA PLAY", icon: "🎭", description: "Express a character through creative performance." }
