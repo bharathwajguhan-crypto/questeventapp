@@ -83,10 +83,207 @@ body[data-page="admin"] .section {
   border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
 
+/* Give the dashboard identity header more presence and room around its text. */
+body[data-page="dashboard"] .top-header {
+  min-height: 88px;
+  margin: 8px 0 22px;
+  padding: 15px 22px !important;
+  border: 1px solid rgba(238, 224, 240, .95) !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 10px 30px rgba(111, 82, 137, .10) !important;
+}
+body[data-page="dashboard"] .top-header .brand { gap: 14px; }
+body[data-page="dashboard"] .top-header .brand-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 19px !important;
+  font-size: 30px;
+}
+body[data-page="dashboard"] .top-header .brand-info h2 {
+  font-size: 23px !important;
+  letter-spacing: .4px;
+}
+body[data-page="dashboard"] .top-header .brand-info p {
+  margin-top: 5px;
+  font-size: 10px !important;
+  letter-spacing: 1.7px;
+}
+body[data-page="dashboard"] .top-header .header-actions { gap: 13px; }
+body[data-page="dashboard"] .top-header .user-avatar,
+body[data-page="dashboard"] .top-header .logout-button {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+/* Carry the same roomier QUEST identity across the other page headers. */
+body[data-page="levels"] .top-header,
+body[data-page="subevents"] .top-header,
+body[data-page="judging"] .top-header {
+  min-height: 84px;
+  margin: 8px 0 22px;
+  padding: 14px 20px !important;
+  border: 1px solid rgba(238, 224, 240, .95) !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 10px 30px rgba(111, 82, 137, .10) !important;
+}
+body[data-page="levels"] .top-header .brand,
+body[data-page="subevents"] .top-header .brand,
+body[data-page="judging"] .top-header .brand { gap: 14px; }
+body[data-page="levels"] .top-header .brand-logo,
+body[data-page="subevents"] .top-header .brand-logo,
+body[data-page="judging"] .top-header .brand-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px !important;
+  font-size: 29px;
+}
+body[data-page="levels"] .top-header .brand-info h2,
+body[data-page="subevents"] .top-header .brand-info h2,
+body[data-page="judging"] .top-header .brand-info h2 { font-size: 22px !important; }
+body[data-page="levels"] .top-header .brand-info p,
+body[data-page="subevents"] .top-header .brand-info p,
+body[data-page="judging"] .top-header .brand-info p {
+  margin-top: 5px;
+  font-size: 9px !important;
+  letter-spacing: 1.6px;
+}
+body[data-page="levels"] .top-header .header-label,
+body[data-page="subevents"] .top-header .header-label,
+body[data-page="judging"] .top-header .judge-badge { font-size: 10px; }
+
+body[data-page="admin"] .header {
+  min-height: 84px;
+  margin: 8px 0 22px;
+  padding: 14px 20px !important;
+  border: 1px solid rgba(238, 224, 240, .95) !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 10px 30px rgba(111, 82, 137, .10) !important;
+}
+body[data-page="admin"] .header .brand { gap: 14px; }
+body[data-page="admin"] .header .logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px !important;
+  font-size: 30px;
+}
+body[data-page="admin"] .header .brand h2 { font-size: 22px !important; }
+body[data-page="admin"] .header .brand p {
+  margin-top: 5px;
+  font-size: 9px !important;
+  letter-spacing: 1.6px;
+}
+
+body[data-page="login"] .logo-area {
+  gap: 16px;
+  margin-bottom: 34px;
+}
+body[data-page="login"] .logo-box {
+  width: 62px;
+  height: 62px;
+  border-radius: 19px !important;
+  font-size: 34px;
+}
+body[data-page="login"] .logo-text h2 { font-size: 24px !important; }
+body[data-page="login"] .logo-text p {
+  margin-top: 6px;
+  font-size: 9px !important;
+  letter-spacing: 2.1px;
+}
+
+body[data-page="index"] .site-header {
+  height: 82px;
+  padding-inline: clamp(20px, 4vw, 48px);
+  border-radius: 0 0 24px 24px;
+}
+body[data-page="index"] .brand-symbol {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px !important;
+  font-size: 30px;
+}
+body[data-page="index"] .brand-copy strong { font-size: 19px; }
+body[data-page="index"] .brand-copy small {
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
 @media (max-width: 600px) {
   :root {
     --radius-surface: 22px;
     --radius-card: 18px;
     --radius-control: 14px;
   }
+
+  body[data-page="dashboard"] .top-header {
+    min-height: 72px;
+    margin: 4px 0 18px;
+    padding: 11px 14px !important;
+    border-radius: 22px !important;
+  }
+  body[data-page="dashboard"] .top-header .brand { gap: 10px; }
+  body[data-page="dashboard"] .top-header .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px !important;
+    font-size: 25px;
+  }
+  body[data-page="dashboard"] .top-header .brand-info h2 { font-size: 19px !important; }
+  body[data-page="dashboard"] .top-header .brand-info p {
+    font-size: 8px !important;
+    letter-spacing: 1.2px;
+  }
+  body[data-page="dashboard"] .top-header .header-actions { gap: 8px; }
+  body[data-page="dashboard"] .top-header .user-avatar,
+  body[data-page="dashboard"] .top-header .logout-button {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  body[data-page="levels"] .top-header,
+  body[data-page="subevents"] .top-header,
+  body[data-page="judging"] .top-header,
+  body[data-page="admin"] .header {
+    min-height: 70px;
+    margin: 4px 0 18px;
+    padding: 10px 13px !important;
+    border-radius: 21px !important;
+  }
+  body[data-page="levels"] .top-header .brand,
+  body[data-page="subevents"] .top-header .brand,
+  body[data-page="judging"] .top-header .brand,
+  body[data-page="admin"] .header .brand { gap: 9px; }
+  body[data-page="levels"] .top-header .brand-logo,
+  body[data-page="subevents"] .top-header .brand-logo,
+  body[data-page="judging"] .top-header .brand-logo,
+  body[data-page="admin"] .header .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px !important;
+    font-size: 24px;
+  }
+  body[data-page="levels"] .top-header .brand-info h2,
+  body[data-page="subevents"] .top-header .brand-info h2,
+  body[data-page="judging"] .top-header .brand-info h2,
+  body[data-page="admin"] .header .brand h2 { font-size: 18px !important; }
+  body[data-page="levels"] .top-header .brand-info p,
+  body[data-page="subevents"] .top-header .brand-info p,
+  body[data-page="judging"] .top-header .brand-info p,
+  body[data-page="admin"] .header .brand p {
+    font-size: 7px !important;
+    letter-spacing: 1.1px;
+  }
+  body[data-page="login"] .logo-area { gap: 12px; margin-bottom: 28px; }
+  body[data-page="login"] .logo-box { width: 54px; height: 54px; font-size: 29px; }
+  body[data-page="login"] .logo-text h2 { font-size: 21px !important; }
+  body[data-page="login"] .logo-text p { font-size: 7px !important; letter-spacing: 1.5px; }
+  body[data-page="index"] .site-header { height: 72px; padding-inline: 16px; border-radius: 0 0 18px 18px; }
+  body[data-page="index"] .brand-symbol { width: 46px; height: 46px; font-size: 26px; }
+  body[data-page="index"] .brand-copy strong { font-size: 16px; }
+  body[data-page="index"] .brand-copy small { font-size: 7px; letter-spacing: 1px; }
 }
