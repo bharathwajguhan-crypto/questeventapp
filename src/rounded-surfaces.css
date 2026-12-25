@@ -1,0 +1,54 @@
+/* Shared corner shapes for every page. */
+:root {
+  --radius-surface: clamp(22px, 2.5vw, 32px);
+  --radius-card: clamp(18px, 2vw, 25px);
+  --radius-control: 16px;
+}
+
+.login-card, .closing-card, .dashboard-preview,
+.welcome-section, .events-section, .level-section, .subevent-section,
+.form-section, .submitted-results-section, .competition-card,
+.event-banner, .selected-level, .standards-instruction,
+.information-card, .section, .school-chart-section, .submitted-events-section {
+  border-radius: var(--radius-surface) !important;
+}
+
+.event-card, .level-card, .subevent-card, .rank-card, .stat-card,
+.journey-card, .showcase-card, .role-option, .total-card,
+.submitted-event-card, .management-card, .empty-state {
+  border-radius: var(--radius-card) !important;
+}
+
+.event-card, .submitted-event-card, .journey-card, .showcase-card {
+  overflow: hidden;
+}
+
+.input-wrapper, .search-box, .input-group input, .input-group select,
+.input-group textarea, .table-wrapper, .standards-table-wrapper,
+.results-table-wrapper, .rank-marks, .competition-meta > div {
+  border-radius: var(--radius-control) !important;
+}
+
+.table-wrapper, .standards-table-wrapper, .results-table-wrapper {
+  overflow-x: auto;
+}
+
+.button, .header-action, .login-button, .submit-button, .cancel-button,
+.back-button, .back-home-btn, .logout, .logout-button, .password-toggle,
+.nav-item, .bottom-navigation, .user-role, .access-status, .admin-badge,
+.event-tag, .event-number, .standard-badge, .level-status, .level-category,
+.submitted-event-total, .winner-position, .school-chart-rank {
+  border-radius: 999px !important;
+}
+
+.submitted-event-header {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --radius-surface: 22px;
+    --radius-card: 18px;
+    --radius-control: 14px;
+  }
+}
